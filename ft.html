@@ -351,6 +351,8 @@ button{font-family:var(--font);color:var(--ink)}
 
 .ftok{display:block;margin-top:6px;font-size:13px;line-height:1.7;font-weight:700}.ftbow{display:inline-block;height:2.6em;width:auto;vertical-align:-.9em;margin-left:4px}
 
+.fxcard .mn{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 6px}.fxcard .mn span{font-size:13px;font-weight:800;color:#6F9BC4}.fxcard .mn b{font-size:30px;font-weight:900;color:#B7791F;letter-spacing:.02em}
+
 </style>
 </head>
 <body>
@@ -1712,12 +1714,12 @@ function ftR(){let a=G.fs=(G.fs+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+
 function WK(){return G&&G.ft&&!G.enc?.8:1}
 const ftSl=ms=>new Promise(r=>setTimeout(r,ms));
 let ftBusy=0,ftLast=null;
-function ftVals(){return{t:r1(G.t),rv:G.rv||0,hp:Math.max(0,Math.round(G.house.hp/G.house.max*100)),fa:G.faints,wv:(G.bossDead||G.enc)?LASTW:G.wave.cleared,k:G.kills}}
+function ftVals(){return{t:r1(G.t),rv:G.rv||0,m:Math.round(G.earned||0),hp:Math.max(0,Math.round(G.house.hp/G.house.max*100)),fa:G.faints,wv:(G.bossDead||G.enc)?LASTW:G.wave.cleared,k:G.kills}}
 function ftSnap(c){c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0)}
 function ftQ(c){return $('ftfx').querySelector(c)}
 function ftFill(v,real){
  const rvT=v.rv?'復活'+v.rv+'回 +'+v.rv*PEN/60+'分 → 記録 '+fmtT(v.t+v.rv*PEN):'復活なし!';
- ftQ('.fxcard').innerHTML=`<img class="face" src="${IMGSRC.clear}" alt=""><div class="ttl"><b>バイソン</b> F1RST TAKE</div><h2>村を守りきった!</h2><div class="tl">クリアタイム</div><div class="tm">${fmtT(v.t)}</div><div class="rv">${rvT}</div>`+
+ ftQ('.fxcard').innerHTML=`<img class="face" src="${IMGSRC.clear}" alt=""><div class="ttl"><b>バイソン</b> F1RST TAKE</div><h2>村を守りきった!</h2><div class="tl">クリアタイム</div><div class="tm">${fmtT(v.t)}</div><div class="rv">${rvT}</div><div class="mn"><span>稼いだお金</span><b>¥${(v.m||0).toLocaleString()}</b></div>`+
   `<div class="st"><div><span>家の体力</span><span>${v.hp}%</span></div><div><span>たおれた回数</span><span>${v.fa}回</span></div><div><span>しのいだWAVE</span><span>${v.wv}回</span></div><div><span>たおしたバイソン</span><span>${v.k}頭</span></div></div>`+
   `<div class="bt"><button class="b1" data-a="photo">写真に保存</button><button class="b2" data-a="title">タイトルへ</button></div>`;
  requestAnimationFrame(()=>{const c=ftQ('.fxcard'),f=$('ftfx').getBoundingClientRect(),r=c.getBoundingClientRect();ftQ('.fxtbar').style.height=Math.max(0,r.top-f.top+40)+'px'})}
@@ -1788,13 +1790,13 @@ function ftBuild(L){L.innerHTML='';const rows=[];
 function ftGhost(e){const g=document.createElement('span');g.className='gh';g.textContent=e.querySelector('.a').textContent;g.style.transform=`translateX(${(Math.random()<.5?-1:1)*(.25+Math.random()*.2)}em)`;e.appendChild(g);setTimeout(()=>g.remove(),70+Math.random()*40)}
 
 /* ---- 本当の結果 ---- */
-async function ftReal(){if(G&&(G.movie||G.replay))return;S.win&&S.win();const v=ftVals();ftLast=v;G.state='clear';await ftAsk('<div class="fte">🤫</div><b>アンコールがあることは<br>ほかの人にはナイショ!</b><br>これから遊ぶ人の楽しみのため<br>ネタバレはしないでね','わかった');if(!G.demo){clearSave();recClear();try{localStorage.setItem(FTK,JSON.stringify({d:Date.now(),t:v.t,rv:v.rv}))}catch(e){}}
+async function ftReal(){if(G&&(G.movie||G.replay))return;S.win&&S.win();const v=ftVals();ftLast=v;G.state='clear';await ftAsk('<div class="fte">🤫</div><b>アンコールがあることは<br>ほかの人にはナイショ!</b><br>これから遊ぶ人の楽しみのため<br>ネタバレはしないでね','わかった');if(!G.demo){clearSave();recClear();try{localStorage.setItem(FTK,JSON.stringify({d:Date.now(),t:v.t,rv:v.rv,m:v.m}))}catch(e){}}
  const fx=$('ftfx');show('ftfx');fx.className='res';const inn=ftQ('.fxin');inn.style.transition='none';inn.style.transform='';ftQ('.fxred').style.opacity=0;ftQ('.fxbrown').style.opacity=0;
  ftSnap(ftQ('.fxsnap'));ftFill(v,true)}
 
 /* ---- 写真用の画像 ---- */
 async function ftPhoto(){const v=ftLast;if(!v)return;try{await document.fonts.load('500 40px FTP')}catch(e){}
- const W=1080,H=1370,s=document.createElement('canvas');s.width=W;s.height=H;const c=s.getContext('2d');
+ const W=1080,H=1450,s=document.createElement('canvas');s.width=W;s.height=H;const c=s.getContext('2d');
  let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#F8FBFF');g.addColorStop(.5,'#E3EEF9');g.addColorStop(1,'#C9DDF0');c.fillStyle=g;c.fillRect(0,0,W,H);
 
  const im=IMG.clear;if(im&&im.width){const h=380,w=im.width/im.height*h;c.drawImage(im,W/2-w/2,90,w,h)}
@@ -1803,9 +1805,10 @@ async function ftPhoto(){const v=ftLast;if(!v)return;try{await document.fonts.lo
  cTxt(c,'クリアタイム',W/2,705,32,'#6F9BC4');
  g=c.createLinearGradient(0,740,0,880);g.addColorStop(0,'#8FD2FF');g.addColorStop(1,'#2A6FB3');cTxt(c,fmtT(v.t),W/2,815,150,g,'#FFFFFF',14);
  cTxt(c,v.rv?'復活'+v.rv+'回 +'+v.rv*PEN/60+'分 → 記録 '+fmtT(v.t+v.rv*PEN):'復活なし!',W/2,935,40,'#2B5A86');
- c.beginPath();c.roundRect(120,990,840,250,30);c.fillStyle='rgba(255,255,255,.8)';c.fill();c.lineWidth=5;c.strokeStyle='#A9C3DC';c.stroke();
- [['家の体力',v.hp+'%'],['たおれた回数',v.fa+'回'],['しのいだWAVE',v.wv+'回'],['たおしたバイソン',v.k+'頭']].forEach(([a,b],i)=>{cTxt(c,a,170,1040+i*52,34,'#24405F',null,0,'left');cTxt(c,b,910,1040+i*52,34,'#24405F',null,0,'right')});
- const d=new Date();cTxt(c,'わらびーの雪かきバイソン ・ '+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(),W/2,1310,26,'#6F9BC4');
+ cTxt(c,'稼いだお金',W/2-170,1010,36,'#6F9BC4');cTxt(c,'¥'+(v.m||0).toLocaleString(),W/2+110,1010,64,'#B7791F','#FFFFFF',10);
+ c.beginPath();c.roundRect(120,1070,840,250,30);c.fillStyle='rgba(255,255,255,.8)';c.fill();c.lineWidth=5;c.strokeStyle='#A9C3DC';c.stroke();
+ [['家の体力',v.hp+'%'],['たおれた回数',v.fa+'回'],['しのいだWAVE',v.wv+'回'],['たおしたバイソン',v.k+'頭']].forEach(([a,b],i)=>{cTxt(c,a,170,1120+i*52,34,'#24405F',null,0,'left');cTxt(c,b,910,1120+i*52,34,'#24405F',null,0,'right')});
+ const d=new Date();cTxt(c,'わらびーの雪かきバイソン ・ '+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(),W/2,1390,26,'#6F9BC4');
  openSaver('写真に保存',await cBlob(s),'bison-first-take.png')}
 
 /* ---- テスト版:演出だけ見る(セーブ・記録には残さない) ---- */
