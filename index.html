@@ -314,7 +314,7 @@ button{font-family:var(--font);color:var(--ink)}
 <div class="layer" id="title">
   <div class="logo"><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
-  <div class="ver">Ver.10</div>
+  <div class="ver">Ver.10.1</div>
 </div>
 
 <div class="layer" id="intro" hidden>
@@ -819,7 +819,7 @@ function bossEnter(b,f){if(!f||!G.fence.includes(f)){let bd=1e9;for(const o of G
  burst(b.x,b.y-60,20,['#FFFFFF','#FFE36A'],240,.7);G.shake=.6;S.boom&&S.boom();pop(f.cx,f.cy-60,'ドガァン!',{c:'#FF7A5C',s:28,big:1});return true}
 function rvWarpIn(b){let sp=rvSpots();if(!sp.length)sp=rvSpots(0).slice(0,1);if(!sp.length)return false;const[x,y]=sp[Math.random()*sp.length|0];burst(b.x,b.y-60,24,['#FFFFFF','#DDE6EE'],240,.7);b.x=x;b.y=y;b.out=false;b.rvOut=0;b.st='walk';b.stT=0;b.kx=b.ky=0;b.oD=0;b.outT=0;burst(x,y-60,30,['#FFFFFF','#DDE6EE'],260,.8);G.shake=Math.max(G.shake,.2);pop(x,y-b.h-20,'ズドン!',{c:'#FFE36A',s:26,big:1});S.boom&&S.boom();return true}
 function bossForce(b,dt){if(!b.out){b.oD=0;b.outT=0;b.lh=b.hp;b.rvOut=0;return}b.outT=(b.outT||0)+dt;b.oD=(b.oD||0)+Math.max(0,(b.lh==null?b.hp:b.lh)-b.hp);b.lh=b.hp;
- if(b.oD>=b.max*.05){if(!rvWarpIn(b)&&!bossEnter(b,b.fs)){b.oD=0;b.outT=12}}else if(b.outT>=(b.rvOut?3:18)){if(!bossEnter(b,b.fs)){b.oD=0;b.outT=12}}}
+ if(b.rvOut&&b.oD>=b.max*.05){if(!rvWarpIn(b)&&!bossEnter(b,b.fs)){b.oD=0;b.outT=12}}else if(b.oD>=b.max*.2||b.outT>=(b.rvOut?3:18)){if(!bossEnter(b,b.fs)){b.oD=0;b.outT=12}}}
 function bossUnstick(b,dt){if(['aim','dash','rest','stomp','faim','fire','raim','ring'].includes(b.st)){b.usT=0;b.usx=b.x;b.usy=b.y;return}
  if(b.usx==null||hyp(b.x-b.usx,b.y-b.usy)>40){b.usx=b.x;b.usy=b.y;b.usT=0;return}b.usT+=dt;if(b.usT<6)return;
  if(!bossEnter(b,b.fs)){b.usx=b.x;b.usy=b.y;b.usT=3}}
@@ -1708,7 +1708,7 @@ $('rrank').onclick=()=>{S.click();location.href='rank.html'};const FT_OPEN=Date.
  const lb=[...rc.children].slice(0,2).map(x=>x.textContent);const _or=openRecs;openRecs=function(){const ok=ftRwOk();tb.hidden=!ok;[...rc.children].slice(0,2).forEach((x,i)=>x.textContent=ok?['1 草刈り','2 雪かき'][i]:lb[i]);if(RCH==3&&!ok)RCH=1;
   if(RCH!=3){secs().forEach(e=>e.style.display='');return _or.apply(this,arguments)}
   S.click();rc.hidden=false;for(const x of rc.children)x.classList.toggle('on',+x.dataset.c==3);
-  let d=null;try{d=JSON.parse(localStorage.getItem('wara-kusakari-bison-ft-done')||'null')}catch(e){}
+  let d=null;try{d=JSON.parse(localStorage.getItem('wara-kusakari-bison-ft-done')||'null')}catch(e){}if(!d&&FT_TEST)d={d:Date.now(),t:1503.4,rv:1,m:48250};
   const t=d&&d.t!=null?d.t:null,rv=d?d.rv||0:0;
   $('rstats').innerHTML=stats([['クリアタイム',t!=null?fmtT(t):'-'],['復活',d?(rv?rv+'回(+'+rv+'分)':'復活なし!'):'-'],['記録(ペナルティ込み)',t!=null?fmtT(t+rv*60):'-'],['稼いだお金',d&&d.m!=null?'¥'+Math.round(d.m).toLocaleString():'-'],['挑戦した日',d&&d.d?fmtD(d.d):'-']]);
   secs().forEach(e=>e.style.display='none');$('rbest').innerHTML='<div class="ftrb"><button class="btn ftrw" id="ftrg">🏆 ごほうび</button><button class="btn ftrw" id="ftrm">🎬 ムービー</button></div>';
