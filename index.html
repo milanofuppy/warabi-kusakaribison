@@ -129,7 +129,7 @@ button{font-family:var(--font);color:var(--ink)}
 .mnote{display:inline-block;animation:bob 1s ease-in-out infinite;font-weight:900}
 .mlist{position:relative;z-index:2;margin-top:auto;width:100%;max-width:420px;max-height:46%;overflow:auto;background:rgba(255,246,226,.94);border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);padding:6px}
 .mlist button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1.5px dashed #D9C9A8;background:none;padding:9px 8px;font-weight:900;font-size:14px;text-align:left;cursor:pointer;min-height:44px}
-.mlist button:last-child{border-bottom:0}
+.mlist button:last-child{border-bottom:0}.mlist .mrow{display:flex;align-items:center;border-bottom:1.5px dashed #D9C9A8}.mlist .mrow:last-child{border-bottom:0}.mlist .mrow button{border-bottom:0;flex:1;min-width:0}.mlist .mdl{flex:none;width:36px;height:36px;margin-right:4px;border:2.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;color:var(--ink);background:#FFFDF6;box-shadow:0 2px 0 var(--ink)}.mlist .mdl svg{width:18px;height:18px}.mlist .mdl:active{transform:translateY(2px);box-shadow:none}
 .mlist button i{font-style:normal;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-size:11px;flex:none;background:#C9E7B8}
 .mlist button small{display:block;font-size:11px;font-weight:700;color:#7A5E44}
 .mlist button.on{background:#FFE29A;border-radius:12px}.mlist button.on i{background:var(--tomato);color:var(--cream)}
@@ -351,7 +351,7 @@ button{font-family:var(--font);color:var(--ink)}
 <div class="layer" id="title">
   <div class="logo"><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
-  <div class="ver">Ver.10.3</div>
+  <div class="ver">Ver.10.4</div>
 </div>
 
 <div class="layer" id="intro" hidden>
@@ -1502,8 +1502,9 @@ const TRACKS2=[['w:P3','わらびーの雪かきバイソン','タイトル'],['
 function musList(){const l=$('mlist');l.innerHTML='';const ok2=ch2ok(),c2=rec2().clears>0;
  const hd=t=>{const d=document.createElement('div');d.className='mlh';d.textContent=t;l.appendChild(d)};hd('ステージ1 草刈りバイソン');
  musRows(l,TRACKS,REC.clears>0,false,'クリアすると聴ける');hd('ステージ2 雪かきバイソン');musRows(l,TRACKS2,c2,!ok2,ok2?'ステージ2をクリアすると聴ける':'ステージ1をクリアすると聴ける')}
+function bgmF(k){return 'bgm/'+(k.startsWith('w:')?'s2_'+k.slice(2):k.startsWith('f:')?'ft_'+k.slice(2):'s1_'+k)+'.m4a'}
 function musRows(l,TR,cl,all,msg){TR.forEach(([k,t,sub,lk],i)=>{const b=document.createElement('button');const locked=all||(lk&&!cl);
- b.innerHTML=`<i>${locked?'?':i+1}</i><span>${locked?'？？？':t}<small>${locked?msg:sub}</small></span>`;if(locked)b.className='lock';else b.onclick=()=>musPlay(k,t);if(mus.force==k)b.classList.add('on');l.appendChild(b)})}
+ b.innerHTML=`<i>${locked?'?':i+1}</i><span>${locked?'？？？':t}<small>${locked?msg:sub}</small></span>`;if(locked)b.className='lock';else b.onclick=()=>musPlay(k,t);if(mus.force==k)b.classList.add('on');const w=document.createElement('div');w.className='mrow';w.appendChild(b);if(!locked){const a=document.createElement('a');a.className='mdl';a.href=bgmF(k);a.download=t+'.m4a';a.title=t+'を保存';a.setAttribute('aria-label',t+'を保存');a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';a.onclick=e=>{e.stopPropagation();S.click&&S.click()};w.appendChild(a)}l.appendChild(w)})}
 function musPlay(k,t){if(muted)setSound(true);else S.click();audioInit();mus.force=k;mus.mood=k;mus.step=0;mus.bstart=0;mus.next=0;$('mtitle').textContent=t;$('mnow').hidden=false;$('music').classList.add('playing');musList()}
 function musStop(silent){if(!mus.force)return;mus.force=null;mus.next=0;$('mnow').hidden=true;$('music').classList.remove('playing');if(!silent)musList()}
 function openMusic(){S.click();mus.force='off';$('mnow').hidden=true;$('music').classList.remove('playing');musList();show('music');mus.force='off'}
