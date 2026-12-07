@@ -1842,7 +1842,7 @@ function ftSkipKind(){if(!G||G.replay||G.movie||G.demo)return null;const st=G.st
 function ftSkipHorn(){const b=G.boss,p=G.p;if(G.mi){if(b){b.x=G.mi.bx;b.y=G.mi.by;b.st='walk';b.stT=0}G.mi=null}
  if(G.hornRun&&G.hornRun.stop)G.hornRun.stop(.3);G.hornRun=null;G.horn={T:G.hornTest?8:HORN_T,mv:-1};G.hcam=null;G.encAt=0;G.encLive=0;G.shake=0;
  if(AC&&musBus){const g=musBus.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(.8,t)}mus.next=0;
- G.state='play';G.cam.x=p.x;G.cam.y=p.y;$('hud').style.visibility='';toast('マリナ女王の角笛が、世界中にひびいた…',3,1)}
+ G.state='play';G.cam.x=p.x;G.cam.y=p.y;$('hud').style.visibility='';vSwitch(b&&b.rage?'X9F':'X9E',true);toast('マリナ女王の角笛が、世界中にひびいた…',3,1)}
 function ftSkipStamp(){ftStampStop(.3);if(!G.stSnap)G.stSnap={tw:G.towers.map(t=>[t.hp,t.broken,t.rep]),fe:G.fence.map(f=>[f.hp,f.broken,f.rep,f.snow])};
  G.fin=null;G.horn=null;G.hornDone=1;G.stamp=null;G.plat=null;G.stMus=0;G.ftGogo=null;G.ftDust=[];G.camOv=null;G.keepSC=0;try{resize()}catch(e){}
  G.state='play';G.houseInv=0;G.house.hp=-5;$('hud').style.visibility='';G.shake=.28}
@@ -2042,7 +2042,7 @@ function ftMIntroStart(){const b=G.boss,p=G.p;G.hornWant=0;
  b.ox=sx;b.oy=sy;b.x=-99999;b.y=-99999;b.kx=b.ky=0;
  G.state='mintro';joy=null;$('toast').classList.remove('on');$('banner').classList.remove('on');$('hud').style.visibility='hidden';
  // 流れていたステージの曲をブツッと止める
- if(AC&&musBus){const g=musBus.gain,t=AC.currentTime,v=g.value;g.cancelScheduledValues(t);g.setValueAtTime(v,t);g.linearRampToValueAtTime(0,t+.012);g.setValueAtTime(0,t+.7);g.linearRampToValueAtTime(v,t+.75)}
+ if(AC&&musBus){const g=musBus.gain,t=AC.currentTime,v=.8;g.cancelScheduledValues(t);g.setValueAtTime(Math.min(v,g.value||v),t);g.linearRampToValueAtTime(0,t+.012);g.setValueAtTime(0,t+.7);g.linearRampToValueAtTime(v,t+.75)}
  SFX(t=>{nz(t,.05,.4,1800,'bandpass',0,{a:.001,q:.7});nz(t,.09,.35,180,'lowpass',0,{a:.001})})}
 function ftStomp(){SFX(t=>{nz(t,.45,.6,85,'lowpass',0,{a:.004});nz(t,.14,.3,320,'lowpass',0,{a:.002})})}
 function ftMIntroDraw(dt){const M=G.mi,b=G.boss,p=G.p;M.t+=dt;const t=M.t,T1=MI_PAN,T2=T1+MI_WALK,T3=T2+MI_ROAR,T4=T3+MI_DARK,T5=T4+MI_HOLD;
@@ -2067,7 +2067,8 @@ function ftMIntroDraw(dt){const M=G.mi,b=G.boss,p=G.p;M.t+=dt;const t=M.t,T1=MI_
    ftCap('マリナが角笛を取り出した…',Math.min(1,(t-T4)*3)*Math.min(1,(T5-t)*3))}}
  ctx.restore();
  if(t>=T5){b.x=M.bx;b.y=M.by;b.st='walk';b.stT=0;G.mi=null;G.shake=0;ftHornStart();G.horn.pre=1}}
-function ftHornStart(){G.hornWant=0;G.horn={T:HORN_T,mv:0};G.state='horn';joy=null;$('toast').classList.remove('on');$('banner').classList.remove('on');$('hud').style.visibility='hidden';ftHornMusic()}
+function ftMusOk(){try{if(AC&&musBus){const g=musBus.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(.8,t)}}catch(e){}}
+function ftHornStart(){ftMusOk();G.hornWant=0;G.horn={T:HORN_T,mv:0};G.state='horn';joy=null;$('toast').classList.remove('on');$('banner').classList.remove('on');$('hud').style.visibility='hidden';ftHornMusic()}
 function ftHornMovie(dt){const H=G.horn;H.mv=(H.a0&&AC&&!muted)?Math.max(0,AC.currentTime-H.a0):H.mv+dt;const t=H.mv,SCN=['hr1','hr3','hr4','hr2','hr5'],S0=FTHS0,SD=FTHBAR;
  ctx.fillStyle='rgba(8,12,24,'+(H.pre?1:Math.min(1,t/.6))+')';ctx.fillRect(0,0,VW,VH);
  if(t<S0+.3){const g=ctx.createRadialGradient(VW/2,VH*.45,10,VW/2,VH*.45,VH*.7);g.addColorStop(0,'rgba(60,80,140,'+(H.pre?.9:Math.min(.9,t))+')');g.addColorStop(1,'rgba(8,12,24,0)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
@@ -2080,7 +2081,7 @@ function ftHornMovie(dt){const H=G.horn;H.mv=(H.a0&&AC&&!muted)?Math.max(0,AC.cu
 function ftHcamDraw(dt){const Hc=G.hcam,H=G.horn,b=G.boss,p=G.p;Hc.t=(Hc.a0&&AC&&!muted)?AC.currentTime-Hc.a0:Hc.t+dt;const t=Hc.t,k0=t-Hc.C0;
  const k=Math.max(0,Math.min(1,(k0-.3)/(FTHBAR-.5))),e=k*k*(3-2*k),on=b&&!b.dead,bx=on?b.x:p.x,by=on?b.y-(b.h||240)*.4:p.y;G.cam.x=bx+(p.x-bx)*e;G.cam.y=by+(p.y-by)*e;
  if(k0<.45){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='rgba(8,12,24,'+Math.max(0,1-k0/.45)+')';ctx.fillRect(0,0,VW,VH);ctx.restore()}
- if(t>=FTHEND){if(!G.replay)ftSeenSet('h');G.hcam=null;H.mv=-1;H.T=G.hornTest?8:HORN_T;G.state='play';G.encLive=0;$('hud').style.visibility='';toast('マリナ女王の角笛が、世界中にひびいた…',3,1);if(G.replay=='horn'){G.horn=null;G.hornDone=1;setTimeout(()=>{if(G&&G.replay=='horn')ftReplayEnd()},3200)}}}
+ if(t>=FTHEND){ftMusOk();if(!G.replay)ftSeenSet('h');G.hcam=null;H.mv=-1;H.T=G.hornTest?8:HORN_T;G.state='play';G.encLive=0;$('hud').style.visibility='';toast('マリナ女王の角笛が、世界中にひびいた…',3,1);if(G.replay=='horn'){G.horn=null;G.hornDone=1;setTimeout(()=>{if(G&&G.replay=='horn')ftReplayEnd()},3200)}}}
 
 // ---- 時間切れ:バイソンの大群 ----
 function ftStampStart(){G.horn=null;G.hornDone=1;G.state='stamp';joy=null;$('toast').classList.remove('on');$('hud').style.visibility='hidden';
