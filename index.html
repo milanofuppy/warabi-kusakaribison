@@ -325,6 +325,7 @@ button{font-family:var(--font);color:var(--ink)}
 .dtrb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
 .dtrb .btn{font-size:13px;min-height:40px;padding:6px 4px}
 .ftfs{margin:4px 0 12px;padding:10px 10px 4px;border:2.5px dashed #9e5c2b;border-radius:16px;background:rgba(255,248,232,.7)}.ftfh{font-weight:900;font-size:14px;margin-bottom:6px;text-align:left}.ftfh small{display:inline-block;margin-left:8px;font-size:11px;color:#fff;background:#9e5c2b;border-radius:999px;padding:1px 8px;vertical-align:1px}
+#rankov{position:absolute;inset:0;z-index:8;background:#FFF6E2}#rankov[hidden]{display:none}#rankov iframe{width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
@@ -1741,7 +1742,10 @@ const REW3=[['reward_ft_horn.png','角笛を吹くマリナ女王'],['reward_ft_
  ['reward_ftm_1.png','アンコールのマリナ女王(正面)'],['reward_ftm_2.png','アンコールのマリナ女王(指さし)'],['reward_ftm_3.png','アンコールのマリナ女王(右向き)'],['reward_ftm_4.png','アンコールのマリナ女王(右向き・構え)'],['reward_ftm_5.png','アンコールのマリナ女王(左向き・踏み出し)'],['reward_ftm_6.png','アンコールのマリナ女王(うしろ)'],
  ['reward_ftm_walkf.gif','アンコールの女王 行進GIF'],['reward_ftm_walk.gif','アンコールの女王 横歩きGIF'],['reward_ftm_stomp.gif','アンコールの女王 ドスンGIF'],['reward_ftm_roar.gif','アンコールの女王 吠えるGIF'],['reward_ftm_fire.gif','アンコールの女王 火をふくGIF'],['reward_ftm_horn.gif','アンコールの女王 角笛GIF']];
 {const _ml=musList;musList=function(){_ml();const l=$('mlist'),d=document.createElement('div');d.className='mlh';d.textContent='F1RST TAKE';l.appendChild(d);musRows(l,TRACKSF,ftRwOk(),false,'F1RST TAKEをクリアすると聴ける')}}
-$('rrank').onclick=()=>{S.click();location.href='rank.html'};const FT_OPEN=0;let ftOff=0;try{fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'}).then(r=>{const d=Date.parse(r.headers.get('date')||'');if(!isNaN(d))ftOff=d-Date.now()}).catch(()=>{})}catch(e){}
+$('rrank').onclick=()=>{S.click();let ov=$('rankov');if(!ov){ov=document.createElement('div');ov.id='rankov';$('stage').appendChild(ov)}ov.innerHTML='<iframe src="rank.html?in=1" title="最速記録ランキング"></iframe>';ov.hidden=false};
+window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object')return;const ov=$('rankov');
+ if(d.rank=='close'&&ov){ov.hidden=true;ov.innerHTML='';if(window._rkDuck){window._rkDuck=0;if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(.8,t+.4)}}}
+ if(d.rank=='video'&&AC&&musBus){const on=!!d.on;window._rkDuck=on?1:0;const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}});const FT_OPEN=0;let ftOff=0;try{fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'}).then(r=>{const d=Date.parse(r.headers.get('date')||'');if(!isNaN(d))ftOff=d-Date.now()}).catch(()=>{})}catch(e){}
 {const bt=$('stgft'),em=bt.querySelector('em'),bd=bt.querySelector('.ftonce'),cd=document.createElement('span');cd.className='ftcd';cd.hidden=true;em.after(cd);let org=null,was=false;
  const fmtL=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?'あと '+h+'時間'+m+'分':'あと '+m+'分'+String(x).padStart(2,'0')+'秒'};
  const tick=()=>{const left=FT_OPEN-(Date.now()+ftOff),lk=!FT_TEST&&left>0;if(lk){if(!was){org=[em.textContent,bd.style.display];was=true}bt.classList.add('ftlock');em.textContent='12月6日 AM 4:00 解禁';cd.textContent=fmtL(left);cd.hidden=false;bd.style.display='none'}else if(was){was=false;bt.classList.remove('ftlock');em.textContent=org[0];bd.style.display=org[1];cd.hidden=true}};
