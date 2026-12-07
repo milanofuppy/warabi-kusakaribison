@@ -1828,7 +1828,7 @@ document.getElementById('dtx').onclick=()=>{S.click&&S.click();$('dtl').hidden=t
 {const b=document.getElementById('cdet');if(b)b.onclick=()=>dtOpen(DT_K,'last')}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="detail"]');if(b)dtOpen(DT_K,'last')});
 function dtRecKey(){if(DT_K=='s1'&&typeof RCH!='undefined'&&$('rch')&&!$('rch').hidden)return RCH==3?'ft':RCH==2?'s2':'s1';return DT_K}
-function dtRecBtns(){const el=$('rdet');if(!el)return;const k=dtRecKey(),D=k=='ft'?null:(dtGet(k)||(DT_TEST?{sample:1}:null));if(!D){el.hidden=true;return}
+function dtRecBtns(){const el=$('rdet');if(!el)return;const k=dtRecKey(),D=(dtGet(k)||(DT_TEST?{sample:1}:null));if(!D){el.hidden=true;return}
  el.innerHTML='<div class="rsec">くわしい結果</div><div class="dtrb">'+((D.best||D.sample)?'<button class="btn sub" data-w="best">🏆 ベストの回</button>':'')+((D.last||D.sample)?'<button class="btn sub" data-w="last">🕒 直前の回</button>':'')+'</div>';el.hidden=false;
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>dtOpen(k,b.dataset.w))}
 {const o=openRecs;openRecs=function(){const r=o.apply(this,arguments);try{dtRecBtns()}catch(e){}return r}}

@@ -344,8 +344,8 @@ button{font-family:var(--font);color:var(--ink)}
 #ftcover{position:fixed;inset:0;background:#16181b;z-index:99999;pointer-events:none;transition:opacity .55s}
 
 /* 1回きり:やり直し系のボタンは出さない */
-#restart,#retry,#again,#cnew{display:none!important}
-.btns.three{grid-template-columns:auto minmax(0,1fr)!important}
+
+
 
 .ftrpx{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 10px);z-index:10}
 
@@ -353,6 +353,45 @@ button{font-family:var(--font);color:var(--ink)}
 
 .fxcard .mn{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:2px 0 6px}.fxcard .mn span{font-size:13px;font-weight:800;color:#6F9BC4}.fxcard .mn b{font-size:30px;font-weight:900;color:#B7791F;letter-spacing:.02em}
 
+.fxcard .tk{font:500 15px FTP,sans-serif;letter-spacing:.18em;color:#9e5c2b;margin:-2px 0 2px}.fxcard .bt2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fxcard .bt2 .b2{width:100%;font-size:14px}
+#ftskip{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom) + 62px);z-index:9;font:900 15px var(--font,inherit);color:#fff;background:rgba(20,22,28,.72);border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:8px 18px;cursor:pointer}#ftskip[hidden]{display:none}
+
+#dtl{z-index:12}
+#dtl .ppanel{display:flex;flex-direction:column;padding:10px 12px}
+.dts{font-size:12px;font-weight:800;line-height:1.55;text-align:left;margin:0 0 8px}
+.dts b{font-weight:900;color:var(--deep,#3A2A1E)}
+.dts small{font-size:10.5px;color:#8A6A4A;font-weight:700}
+.dttab{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 8px}
+.dttab button{font:inherit;font-size:12.5px;font-weight:900;padding:7px 0;border:2px solid var(--ink,#3A2A1E);border-radius:12px;background:#FFFDF6;color:var(--ink,#3A2A1E);cursor:pointer;white-space:nowrap}
+.dttab button.on{background:var(--green,#5E9E4E);color:#FFF6E2}
+#dtb{overflow:auto;min-height:0;flex:1;text-align:left;padding-bottom:6px}
+.dtnote{font-size:11px;font-weight:700;color:#7A5E44;line-height:1.5;margin:6px 0 8px}
+.dtk1{color:#3F7A3A}.dtk2{color:#8FB97A}
+.dttl{display:flex;flex-direction:column;gap:5px;margin:0 0 10px}
+.dtw{display:grid;grid-template-columns:52px 1fr 50px 46px;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.dtw:has(em){grid-template-columns:52px 1fr 50px 46px}
+.dtw .dtn{font-weight:900;white-space:nowrap;font-size:11.5px}
+.dtw b{text-align:right;font-variant-numeric:tabular-nums}
+.dtw small{font-size:10px;color:#8A6A4A;text-align:right;font-variant-numeric:tabular-nums}
+.dtw em{grid-column:2/-1;justify-self:end;font-style:normal;font-size:10.5px;font-weight:900;margin-top:-3px}
+.dtw em.up{color:#3F8A3A}.dtw em.dn{color:#D0573A}
+.dtbar{height:14px;background:#F1E6CF;border:2px solid var(--ink,#3A2A1E);border-radius:8px;overflow:hidden}
+.dtbar i{display:block;height:100%;background:#A9D08E;position:relative}
+.dtbar i u{position:absolute;right:0;top:0;bottom:0;background:#4F8F45}
+.dtbar.m i{background:#F2A93B}
+.dtw:not(:has(small)){grid-template-columns:52px 1fr 64px}
+.dtst{font-size:12px;margin:0 0 10px}
+.dtch{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.dtch button{font:inherit;font-size:11px;font-weight:900;padding:5px 8px;border:2px solid var(--ink,#3A2A1E);border-radius:999px;background:#FFFDF6;color:var(--ink,#3A2A1E);cursor:pointer}
+.dtch button.on{background:#E0623A;color:#FFF6E2}
+#dtcv{display:block;margin:0 auto;border-radius:10px}
+.dtlg{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;margin:6px 2px 0}
+.dtlg i{flex:0 0 90px;height:9px;border-radius:5px;background:linear-gradient(90deg,hsla(55,95%,55%,.35),hsl(28,95%,51%),hsl(0,95%,47%))}
+.dtlg b{margin-left:auto;font-weight:900}
+.dtbtn{display:block;margin:0 auto 8px;font:inherit;font-size:13px;font-weight:900;color:var(--ink,#3A2A1E);background:#FFFDF6;border:2px solid var(--ink,#3A2A1E);border-radius:999px;padding:5px 16px;box-shadow:0 2px 0 var(--ink,#3A2A1E);cursor:pointer}
+.dtbtn:active{transform:translateY(2px);box-shadow:none}
+.dtrb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.dtrb .btn{font-size:13px;min-height:40px;padding:6px 4px}
 </style>
 </head>
 <body>
@@ -394,7 +433,7 @@ button{font-family:var(--font);color:var(--ink)}
       <li><i>3</i><span>雪を持ったまま柵の内側で立ち止まると、柵に積んで「雪の壁」にできる</span></li>
       <li><i>4</i><span>屋根に雪がたまったら、家の左の「雪下ろし」に立とう</span></li>
       <li><i>5</i><span>ときどき吹雪!雪が一気に積もって、塔の射程も短くなる</span></li>
-      <li class="ftli"><i>!</i><span><b>チャンスは1回きり。</b>みんな同じ条件で挑戦!復活もできるけど、記録に1分加算</span></li>
+      <li class="ftli"><i>!</i><span><b>出陣するたびに TAKE が1つ増える!</b>みんな同じ条件で挑戦。復活もできるけど、記録に1分加算</span></li>
       <li class="ftli"><i>!</i><span>途中で「タイトルへ」やアプリを閉じても、「つづきから」再開できるよ</span></li>
     </ul>
     <div class="btns"><button class="btn" id="go">ひとかきいこうぜ!</button></div>
@@ -455,6 +494,7 @@ button{font-family:var(--font);color:var(--ink)}
 const MYPAGE=window.__pg=(window.__pg||0)+1,alive=()=>window.__pg===MYPAGE;
 const IMGSRC={"doctor": "img/856984de5b.webp", "mira1": "img/6b40ee9b81.webp", "mira2": "img/e91a310997.webp", "awa": "img/01e81df629.webp", "wcard": "img/8b7f5a8e33.webp", "wmus": "img/6c77abfe8f.webp", "wchibi": "img/ea9bdc2913.webp", "c_mirafuy": "img/fddc4fb8d6.webp", "c_mi2": "img/cb9fd915cd.webp", "s_rv2": "img/fdb739b84c.webp", "fbison": "img/ce0ce2dd61.webp", "c_awasuit": "img/d225c7bab6.webp", "c_pepelove": "img/a73b62f7d7.webp", "bg_title": "img/525f3cb821.webp", "c_pepef": "img/3b41d3b6fe.webp", "c_toxi": "img/c525d0c474.webp", "s_rv1": "img/5757f32e6a.webp", "c_lmira": "img/44dcd7ba60.webp", "c_awa3d": "img/000edb5626.webp", "w_rv3": "img/87b88b0aeb.webp", "c_goldeen": "img/35ec14872e.webp", "w_rv1": "img/c5ecdc62f0.webp", "c_psy": "img/b7ed89609b.webp", "dog_lie": "img/986f2e7489.webp", "c_kecleon": "img/69d2014bd3.webp", "wgold": "img/2f77a96d6a.webp", "c_peperun": "img/bbf9018d63.webp", "c_mi1": "img/262667e8c4.webp", "blaze": "img/a23fdcab6d.webp", "c_awa2": "img/dc83dc8339.webp", "clerk": "img/6fdd692ee5.webp", "dog_run": "img/b5c7b9788e.webp", "c_mirafu": "img/86a8b070ab.webp", "s_rv3": "img/e7b95ae3b6.webp", "c_mewbike": "img/7a16217cc9.webp", "potato": "img/ca09b00d92.webp", "pepeback": "img/df78b6128d.webp", "w_rv2": "img/a4aedb3999.webp", "c_wa": "img/beeec666c2.webp", "c_shiba1": "img/d92dc7617f.webp", "clear": "img/fa37e6bc28.webp", "bison": "img/8f22ba4405.webp", "boss_froar": "img/4a6417807e.webp", "boss_walk": "img/d1ec208ce6.webp", "c_broc2": "img/b911f91369.webp", "c_kanga": "img/aa4206490b.webp", "boss_R": "img/15da376220.webp", "bg_intro": "img/b9f71db666.webp", "c_broc1": "img/2d2a9c02ae.webp", "c_wbison": "img/072d254c41.webp", "c_noppo": "img/48370f43d0.webp", "boss_stomp": "img/9ff0d1dfa9.webp", "boss_B": "img/e2588966cf.webp", "boss_fire": "img/7ac8819d2c.webp", "frog": "img/bf7a56985b.webp", "c_shiba2": "img/9dbabbed3a.webp", "boss_rear": "img/aae2091637.webp", "miranov": "img/6d63676619.webp", "wara": "img/5f39a5cf37.webp", "boss_L": "img/8fcf105875.webp", "c_shiba3": "img/0ffc605895.webp", "boss_fwalk": "img/9ff0d1dfa9.webp", "snowmira": "img/45fa41fdd2.webp", "boss_F": "img/84f2bae1a3.webp", "nbison": "img/6ae183ea09.webp", "boss_cast": "img/8171e9a984.webp", "orb": "img/f9c0539d94.webp", "horn": "img/3be3218711.webp", "sc1": "img/d382d4ab4d.webp", "sc2": "img/f0165899fc.webp", "sc3": "img/a9d68f1817.webp", "sc4": "img/7fadbf95f3.webp", "runb": "img/14b06178e8.webp", "hr1": "img/2274cf36d2.webp", "hr2": "img/9d11b00423.webp", "hr3": "img/e29b52e137.webp", "hr4": "img/b3b30361d4.webp", "mpoint": "img/4ab1b293e6.webp", "hr5": "img/db68316715.webp", "sc5": "img/75987a5954.webp", "pizzab": "img/1d38722e46.webp", "bow": "img/da4d923912.webp", "disc": "data:,", "bg_music": "data:,"};
 const IMG={};for(const k in IMGSRC){IMG[k]=new Image();IMG[k].src=IMGSRC[k]}
+for(const k of['boss_F','boss_B','boss_L','boss_R','boss_rear','boss_rearL','boss_walk','boss_fwalk','boss_froar','boss_froar9','boss_stomp','boss_fire','mpoint']){IMG['n_'+k]=new Image();IMG['n_'+k].src='img/m2_'+k+'.webp'}IMGSRC.horn='img/m2_horn.webp';IMG.horn=new Image();IMG.horn.src=IMGSRC.horn;
 const $=id=>document.getElementById(id);
 $('title').style.backgroundImage='url('+IMGSRC.bg_title+')';$('intro').style.backgroundImage='url('+IMGSRC.bg_intro+')';
 $('ibison').src=IMGSRC.bison;$('contface').src=IMGSRC.wcard;$('cont').style.background='linear-gradient(rgba(58,42,30,.45),rgba(58,42,30,.45)),url('+IMGSRC.bg_title+') center/cover';$('oface').src=IMGSRC.bison;$('cface').src=IMGSRC.clear;
@@ -1375,8 +1415,9 @@ function drawWara(e,h,isP){const mv=isP?e.moving:true,bob=mv?Math.abs(Math.sin(e
  else if(e.k=='carry')sprite(IMG.wmus,null,e.x,e.y-bob*.5,58,-e.dir,0);
  else{const im=IMG.wchibi;if(im.width){const fw=im.width/9,f=Math.floor(G.t*14+e.anim)%9,hh=48,ww=hh*fw/im.height;ctx.drawImage(im,f*fw,0,fw,im.height,e.x-ww/2,e.y-hh-bob*.5,ww,hh)}}}
 function drawDog(g){shadow(g.x,g.y,26);if(g.run)sprite(IMG.dog_run,null,g.x,g.y-Math.abs(Math.sin(g.anim*14))*5,46,g.dir>0?-1:1,0);else sprite(IMG.dog_lie,null,g.x,g.y,36,g.dir>0?-1:1,0)}
-const BS={cast:['boss_cast',8],walk:['boss_walk',8],fwalk:['boss_fwalk',12],froar:['boss_froar',3],stomp:['boss_stomp',12],fire:['boss_fire',12]},BST={R:'boss_R',L:'boss_L',back:'boss_B',rear:'boss_rear',F:'boss_F'};
-function bossPose(b){if(b.dead)return{k:'F'};if(b.st=='cast'){const t=G.orb?G.orb.t:0;return{k:'cast',f:t<2.4?Math.floor(t/.22)%4:Math.min(7,4+Math.floor((t-2.4)/.22))}}if(b.st=='aim')return{k:'rear',flip:b.dx<0,shake:1};
+const BS={cast:['boss_cast',8],walk:['boss_walk',8],fwalk:['boss_fwalk',12],froar:['boss_froar',3],froar9:['boss_froar9',9],stomp:['boss_stomp',12],fire:['boss_fire',12]},BST={R:'boss_R',L:'boss_L',back:'boss_B',rear:'boss_rear',rearL:'boss_rearL',F:'boss_F'};
+function ftI(k){const n=IMG['n_'+k];return(G&&G.enc&&n&&n.width)?n:IMG[k]}
+function bossPose(b){if(b.dead)return{k:'F'};if(b.st=='cast'){const t=G.orb?G.orb.t:0;return{k:'cast',f:t<2.4?Math.floor(t/.22)%4:Math.min(7,4+Math.floor((t-2.4)/.22))}}if(b.st=='aim')return(G.enc&&IMG.n_boss_rearL&&IMG.n_boss_rearL.width)?{k:b.dx<0?'rearL':'rear',shake:1}:{k:'rear',flip:b.dx<0,shake:1};
  if(b.st=='stomp')return{k:'stomp',f:Math.min(11,Math.floor((1-b.stT/1.1)*12))};
  if(b.st=='raim')return{k:'froar',f:Math.floor(G.t*8)%3,shake:1};if(b.st=='ring')return{k:['F','R','back','L'][Math.floor(G.t*10)%4]};
  if(b.st=='faim')return{k:'fire',f:Math.min(5,Math.floor((1-b.stT/1.1)*6)),shake:1};if(b.st=='fire')return{k:'fire',f:6+Math.floor(G.t*12)%6};
@@ -1385,8 +1426,8 @@ function bossPose(b){if(b.dead)return{k:'F'};if(b.st=='cast'){const t=G.orb?G.or
  const vx=b.vx||0,vy=b.vy||0;if(hyp(vx,vy)>14){if(Math.abs(vy)>Math.abs(vx)*1.3)return vy>0?{k:'F',bob:1}:{k:'back',bob:1};return{k:'walk',f:Math.floor(G.t*10)%8,flip:vx<0}}
  return{k:b.dir>0?'R':'L',bob:.4}}
 function drawPose(pz,x,y,h,a){if(a<=0)return;ctx.globalAlpha=a;const sh=pz.shake?rnd(-2.5,2.5):0;
- if(BS[pz.k]){const[nm,n]=BS[pz.k],im=IMG[nm];if(!im.width)return;const fw=im.width/n,w=h*fw/im.height;ctx.save();ctx.translate(x+sh,y);ctx.rotate(pz.rot||0);ctx.scale(pz.flip?-1:1,1);ctx.drawImage(im,(pz.f||0)*fw,0,fw,im.height,-w/2,-h,w,h);ctx.restore()}
- else{const bob=pz.bob?Math.abs(Math.sin(G.t*6))*5*pz.bob:0,sq=pz.bob?1+Math.sin(G.t*12)*.015:1;sprite(IMG[BST[pz.k]],null,x+sh,y-bob,h,pz.flip?-1:1,0,2-sq,sq,pz.rot||0)}}
+ if(BS[pz.k]){const[nm,n]=BS[pz.k],im=ftI(nm);if(!im||!im.width)return;const fw=im.width/n,w=h*fw/im.height;ctx.save();ctx.translate(x+sh,y);ctx.rotate(pz.rot||0);ctx.scale(pz.flip?-1:1,1);ctx.drawImage(im,(pz.f||0)*fw,0,fw,im.height,-w/2,-h,w,h);ctx.restore()}
+ else{const bob=pz.bob?Math.abs(Math.sin(G.t*6))*5*pz.bob:0,sq=pz.bob?1+Math.sin(G.t*12)*.015:1;sprite(ftI(BST[pz.k]),null,x+sh,y-bob,h,pz.flip?-1:1,0,2-sq,sq,pz.rot||0)}}
 function drawBoss(b){const pz=bossPose(b),key=pz.k+(pz.flip?'f':'');if(b.poseKey!=key){b.prevPose=b.pose;b.fadeT=G.t;b.poseKey=key}b.pose=pz;
  const h=b.h*(b.dead?1-b.dead*.5:1),fa=b.prevPose?Math.max(0,1-(G.t-(b.fadeT||0))/.16):0,base=b.dead?Math.max(0,1-b.dead/.7):1;
  shadow(b.x,b.y,b.r*1.25);let fl=false;if(b.hit>0){try{ctx.filter='brightness(1.7)';fl=true}catch(e){}}
@@ -1709,23 +1750,29 @@ const CL={Em9:[52,55,59],D:[50,54,57],G2:[43,47,50],Am7:[45,48,52],Bm:[47,50,54]
 /* ================= バイソン F1RST TAKE ================= */
 const FT_TEST=0,FT_SEED=20261130,FTK='wara-kusakari-bison-ft-done',FTU='wara-kusakari-bison-ft-used';
 function ftUsed(){try{return!!localStorage.getItem(FTU)}catch(e){return false}}
+const FTN='wara-kusakari-bison-ft-takes',FTSEEN='wara-kusakari-bison-ft-seen';
+function ftTakeGet(){let n=0;try{n=parseInt(localStorage.getItem(FTN))||0;if(!n&&localStorage.getItem(FTU))n=1}catch(e){}return n}
+function ftTakeInc(){const n=ftTakeGet()+1;try{localStorage.setItem(FTN,String(n))}catch(e){}return n}
+function ftOrd(n){const a=n%100,b=n%10;return n+((a>=11&&a<=13)?'th':b==1?'st':b==2?'nd':b==3?'rd':'th')}
+function ftSeen(k){try{return!!(localStorage.getItem(FTK)||localStorage.getItem(FTSEEN)||localStorage.getItem(FTSEEN+'-'+k))}catch(e){return false}}
+function ftSeenSet(k){try{localStorage.setItem(FTSEEN+'-'+k,'1')}catch(e){}}
 let ftLive=false;function ftDone(){try{return!!localStorage.getItem(FTK)}catch(e){return false}}
-setTimeout(()=>{const sgv=saveGame;saveGame=function(){if(!ftLive||ftDone()||(G&&G.demo))return;return sgv.apply(this,arguments)};const bg=begin;begin=function(){if(ftUsed()&&!(G&&G.demo)){toTitle();return}return bg.apply(this,arguments)};const sb=startBattle;startBattle=function(){const r=sb.apply(this,arguments);if(G&&!G.demo&&!G.test&&G.state=='play'){try{localStorage.setItem(FTU,String(Date.now()))}catch(e){}ftLive=true;saveGame()}return r}},0);
+setTimeout(()=>{const sgv=saveGame;saveGame=function(){if(!ftLive||(G&&G.demo))return;return sgv.apply(this,arguments)};const sb=startBattle;startBattle=function(){const r=sb.apply(this,arguments);if(G&&!G.demo&&!G.test&&G.state=='play'){try{localStorage.setItem(FTU,String(Date.now()))}catch(e){}G.take=ftTakeInc();ftLive=true;saveGame();toast('🎬 '+ftOrd(G.take)+' TAKE スタート!WAVEは全部で'+LASTW+'回',3.4)}return r}},0);
 function ftR(){let a=G.fs=(G.fs+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
 function WK(){return G&&G.ft&&!G.enc?.8:1}
 const ftSl=ms=>new Promise(r=>setTimeout(r,ms));
 let ftBusy=0,ftLast=null;
-function ftVals(){return{t:r1(G.t),rv:G.rv||0,m:Math.round(G.earned||0),hp:Math.max(0,Math.round(G.house.hp/G.house.max*100)),fa:G.faints,wv:(G.bossDead||G.enc)?LASTW:G.wave.cleared,k:G.kills}}
+function ftVals(){return{tk:G&&G.take||0,t:r1(G.t),rv:G.rv||0,m:Math.round(G.earned||0),hp:Math.max(0,Math.round(G.house.hp/G.house.max*100)),fa:G.faints,wv:(G.bossDead||G.enc)?LASTW:G.wave.cleared,k:G.kills}}
 function ftSnap(c){c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0)}
 function ftQ(c){return $('ftfx').querySelector(c)}
 function ftFill(v,real){
  const rvT=v.rv?'復活'+v.rv+'回 +'+v.rv*PEN/60+'分 → 記録 '+fmtT(v.t+v.rv*PEN):'復活なし!';
- ftQ('.fxcard').innerHTML=`<img class="face" src="${IMGSRC.clear}" alt=""><div class="ttl"><b>バイソン</b> F1RST TAKE</div><h2>村を守りきった!</h2><div class="tl">クリアタイム</div><div class="tm">${fmtT(v.t)}</div><div class="rv">${rvT}</div><div class="mn"><span>稼いだお金</span><b>¥${(v.m||0).toLocaleString()}</b></div>`+
+ ftQ('.fxcard').innerHTML=`<img class="face" src="${IMGSRC.clear}" alt=""><div class="ttl"><b>バイソン</b> F1RST TAKE</div>${v.tk?'<div class="tk">'+ftOrd(v.tk)+' TAKE</div>':''}<h2>村を守りきった!</h2><div class="tl">クリアタイム</div><div class="tm">${fmtT(v.t)}</div><div class="rv">${rvT}</div><div class="mn"><span>稼いだお金</span><b>¥${(v.m||0).toLocaleString()}</b></div>`+
   `<div class="st"><div><span>家の体力</span><span>${v.hp}%</span></div><div><span>たおれた回数</span><span>${v.fa}回</span></div><div><span>しのいだWAVE</span><span>${v.wv}回</span></div><div><span>たおしたバイソン</span><span>${v.k}頭</span></div></div>`+
-  `<div class="bt"><button class="b1" data-a="photo">写真に保存</button><button class="b2" data-a="title">タイトルへ</button></div>`;
+  `<div class="bt"><button class="b1" data-a="photo">写真に保存</button><button class="b2" data-a="title">タイトルへ</button></div>`+(real?'<div class="bt2"><button class="b2" data-a="again">もう一回あそぶ</button><button class="b2" data-a="detail">📊 くわしい結果</button></div>':'');
  requestAnimationFrame(()=>{const c=ftQ('.fxcard'),f=$('ftfx').getBoundingClientRect(),r=c.getBoundingClientRect();ftQ('.fxtbar').style.height=Math.max(0,r.top-f.top+40)+'px'})}
 $('ftfx').addEventListener('click',e=>{const a=e.target&&e.target.dataset&&e.target.dataset.a;if(!a||ftBusy)return;
- if(a=='photo'){S.click();ftPhoto()}else if(a=='title'){S.click();toTitle()}else if(a=='again'){begin()}});
+ if(a=='photo'){S.click();ftPhoto()}else if(a=='title'){S.click();toTitle()}else if(a=='again'){startBattle()}});
 
 /* ---- アンコールの準備(先に保存しておく) ---- */
 function ftEncSetup(){const H=G.house,p=G.p;H.hp=H.max;if(p.dead>0){const cl=G.clinic;p.dead=0;p.x=cl.built?cl.zx:HOME.x;p.y=cl.built?cl.zy:HOME.y+30;p.kx=p.ky=0}p.hp=p.max;G.enc=1;G.bis=[];G.boss=null;G.bossDead=false;G.clearT=0;if(G.rings)G.rings.length=0;
@@ -1790,8 +1837,20 @@ function ftBuild(L){L.innerHTML='';const rows=[];
  return{rows,jp,pieces:[split(rows[0][0],'inset(47% -20% 0 -20%)','inset(0 -20% 53% -20%)','-2.3em'),split(rows[2][3],'inset(0 -20% 23% -20%)','inset(77% -20% 0 -20%)','1.15em')]}}
 function ftGhost(e){const g=document.createElement('span');g.className='gh';g.textContent=e.querySelector('.a').textContent;g.style.transform=`translateX(${(Math.random()<.5?-1:1)*(.25+Math.random()*.2)}em)`;e.appendChild(g);setTimeout(()=>g.remove(),70+Math.random()*40)}
 
+/* ---- 演出スキップ ---- */
+function ftSkipKind(){if(!G||G.replay||G.movie||G.demo)return null;const st=G.state;if((st=='mintro'||st=='horn'||st=='hcam')&&ftSeen('h'))return'h';if((st=='finale'||st=='stamp')&&ftSeen('s'))return's';return null}
+function ftSkipHorn(){const b=G.boss,p=G.p;if(G.mi){if(b){b.x=G.mi.bx;b.y=G.mi.by;b.st='walk';b.stT=0}G.mi=null}
+ if(G.hornRun&&G.hornRun.stop)G.hornRun.stop(.3);G.hornRun=null;G.horn={T:G.hornTest?8:HORN_T,mv:-1};G.hcam=null;G.encAt=0;G.encLive=0;G.shake=0;
+ if(AC&&musBus){const g=musBus.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(.8,t)}mus.next=0;
+ G.state='play';G.cam.x=p.x;G.cam.y=p.y;$('hud').style.visibility='';toast('マリナ女王の角笛が、世界中にひびいた…',3,1)}
+function ftSkipStamp(){ftStampStop(.3);if(!G.stSnap)G.stSnap={tw:G.towers.map(t=>[t.hp,t.broken,t.rep]),fe:G.fence.map(f=>[f.hp,f.broken,f.rep,f.snow])};
+ G.fin=null;G.horn=null;G.hornDone=1;G.stamp=null;G.plat=null;G.stMus=0;G.ftGogo=null;G.ftDust=[];G.camOv=null;G.keepSC=0;try{resize()}catch(e){}
+ G.state='play';G.houseInv=0;G.house.hp=-5;$('hud').style.visibility='';G.shake=.28}
+{const sk=document.createElement('button');sk.id='ftskip';sk.hidden=true;sk.textContent='スキップ ▶▶';$('stage').appendChild(sk);
+ sk.onclick=e=>{e.stopPropagation();const k=ftSkipKind();if(!k)return;S.click&&S.click();if(k=='h')ftSkipHorn();else ftSkipStamp();sk.hidden=true};
+ setInterval(()=>{const k=ftSkipKind();sk.hidden=!k},200)}
 /* ---- 本当の結果 ---- */
-async function ftReal(){if(G&&(G.movie||G.replay))return;S.win&&S.win();const v=ftVals();ftLast=v;G.state='clear';if(!G.demo){ftLive=false;clearSave();recClear();try{localStorage.setItem(FTK,JSON.stringify({d:Date.now(),t:v.t,rv:v.rv,m:v.m}))}catch(e){}}await ftAsk('<div class="fte">🤫</div><b>アンコールがあることは<br>ほかの人にはナイショ!</b><br>これから遊ぶ人の楽しみのため<br>ネタバレはしないでね','わかった');
+async function ftReal(){if(G&&(G.movie||G.replay))return;S.win&&S.win();const v=ftVals();ftLast=v;G.state='clear';const first=!ftDone();if(!G.demo){ftLive=false;clearSave();recClear();if(first)try{localStorage.setItem(FTK,JSON.stringify({d:Date.now(),t:v.t,rv:v.rv,m:v.m}))}catch(e){}try{localStorage.setItem(FTSEEN,'1')}catch(e){}}if(first)await ftAsk('<div class="fte">🤫</div><b>アンコールがあることは<br>ほかの人にはナイショ!</b><br>これから遊ぶ人の楽しみのため<br>ネタバレはしないでね','わかった');
  const fx=$('ftfx');show('ftfx');fx.className='res';const inn=ftQ('.fxin');inn.style.transition='none';inn.style.transform='';ftQ('.fxred').style.opacity=0;ftQ('.fxbrown').style.opacity=0;
  ftSnap(ftQ('.fxsnap'));ftFill(v,true)}
 
@@ -1809,7 +1868,7 @@ async function ftPhoto(){const v=ftLast;if(!v)return;try{await document.fonts.lo
  cTxt(c,'稼いだお金',W/2-170,1010,36,'#6F9BC4');cTxt(c,'¥'+(v.m||0).toLocaleString(),W/2+110,1010,64,'#B7791F','#FFFFFF',10);
  c.beginPath();c.roundRect(120,1070,840,250,30);c.fillStyle='rgba(255,255,255,.8)';c.fill();c.lineWidth=5;c.strokeStyle='#A9C3DC';c.stroke();
  [['家の体力',v.hp+'%'],['たおれた回数',v.fa+'回'],['しのいだWAVE',v.wv+'回'],['たおしたバイソン',v.k+'頭']].forEach(([a,b],i)=>{cTxt(c,a,170,1120+i*52,34,'#24405F',null,0,'left');cTxt(c,b,910,1120+i*52,34,'#24405F',null,0,'right')});
- const d=new Date();cTxt(c,'わらびーの雪かきバイソン ・ '+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(),W/2,1390,26,'#6F9BC4');
+ const d=new Date();cTxt(c,'わらびーの雪かきバイソン ・ '+(v.tk?ftOrd(v.tk)+' TAKE ・ ':'')+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(),W/2,1390,26,'#6F9BC4');
  openSaver('写真に保存',await cBlob(s),'bison-first-take.png')}
 
 /* ---- テスト版:演出だけ見る(セーブ・記録には残さない) ---- */
@@ -1993,7 +2052,7 @@ function ftMIntroDraw(dt){const M=G.mi,b=G.boss,p=G.p;M.t+=dt;const t=M.t,T1=MI_
  else if(t<T2){const k=(t-T1)/MI_WALK;mx=M.ax+(M.bx-M.ax)*k;my=M.ay+(M.by-M.ay)*k;const tt=t-T1;
   pz=Math.abs(M.dy)>Math.abs(M.dx)*1.3?(M.dy>0?{k:'fwalk',f:Math.floor(tt*12)%12}:{k:'back',bob:1}):{k:'walk',f:Math.floor(tt*10)%8,flip:M.dx<0};
   const st=Math.floor(tt/.62);if(st>=M.step&&tt<MI_WALK-.2){M.step=st+1;ftStomp();G.shake=Math.max(G.shake||0,.28);burst(mx,my,10,['#FFFFFF','#DDE6EE'],150,.5)}}
- else{mx=M.bx;my=M.by;const tt=t-T2;pz={k:'froar',f:Math.min(2,Math.floor(tt/.12))%3,shake:tt<1.1?1:0};if(!M.roar){M.roar=1;S.roar&&S.roar();G.shake=.45}}
+ else{mx=M.bx;my=M.by;const tt=t-T2;pz=(G.enc&&IMG.n_boss_froar9&&IMG.n_boss_froar9.width)?{k:'froar9',f:Math.min(8,Math.floor(tt/.16)),shake:tt<1.1?1:0}:{k:'froar',f:Math.min(2,Math.floor(tt/.12))%3,shake:tt<1.1?1:0};if(!M.roar){M.roar=1;S.roar&&S.roar();G.shake=.45}}
  // カメラ:わらびー → マリナ → 歩くマリナを追う
  const tx=mx,ty=my-M.h*.35;if(t<T1){const e=sm(t/T1);G.cam.x=p.x+(M.ax-p.x)*e;G.cam.y=p.y+(M.ay-M.h*.35-p.y)*e}else{G.cam.x=tx;G.cam.y=ty}
  if(G.shake>0)G.shake=Math.max(0,G.shake-dt*.6);
@@ -2004,7 +2063,7 @@ function ftMIntroDraw(dt){const M=G.mi,b=G.boss,p=G.p;M.t+=dt;const t=M.t,T1=MI_
  // 暗転 → 角笛をくわえたマリナ+字幕
  if(t>=T3){const a=Math.min(1,(t-T3)/MI_DARK);ctx.fillStyle='rgba(8,12,24,'+a+')';ctx.fillRect(0,0,VW,VH);
   if(t>=T4-.25){const g=ctx.createRadialGradient(VW/2,VH*.45,10,VW/2,VH*.45,VH*.7);g.addColorStop(0,'rgba(60,80,140,'+(.9*Math.min(1,(t-T4+.25)/.4))+')');g.addColorStop(1,'rgba(8,12,24,0)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
-   const w=Math.min(VW*.92,VH*.55),h=w*444/407;ftStrip('horn',9,0,(VW-w)/2,VH*.45-h/2,w,h,Math.min(1,(t-T4+.25)/.4));
+   const w=Math.min(VW*.92,VH*.55),h=w*444/407;ftStrip('horn',24,0,(VW-w)/2,VH*.45-h/2,w,h,Math.min(1,(t-T4+.25)/.4));
    ftCap('マリナが角笛を取り出した…',Math.min(1,(t-T4)*3)*Math.min(1,(T5-t)*3))}}
  ctx.restore();
  if(t>=T5){b.x=M.bx;b.y=M.by;b.st='walk';b.stT=0;G.mi=null;G.shake=0;ftHornStart();G.horn.pre=1}}
@@ -2012,7 +2071,7 @@ function ftHornStart(){G.hornWant=0;G.horn={T:HORN_T,mv:0};G.state='horn';joy=nu
 function ftHornMovie(dt){const H=G.horn;H.mv=(H.a0&&AC&&!muted)?Math.max(0,AC.currentTime-H.a0):H.mv+dt;const t=H.mv,SCN=['hr1','hr3','hr4','hr2','hr5'],S0=FTHS0,SD=FTHBAR;
  ctx.fillStyle='rgba(8,12,24,'+(H.pre?1:Math.min(1,t/.6))+')';ctx.fillRect(0,0,VW,VH);
  if(t<S0+.3){const g=ctx.createRadialGradient(VW/2,VH*.45,10,VW/2,VH*.45,VH*.7);g.addColorStop(0,'rgba(60,80,140,'+(H.pre?.9:Math.min(.9,t))+')');g.addColorStop(1,'rgba(8,12,24,0)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
-  const f=t<.6?0:Math.min(8,Math.floor((t-.6)/.45)),w=Math.min(VW*.92,VH*.55),h=w*444/407,a=(H.pre?1:Math.min(1,(t-.3)*3))*(t>S0?Math.max(0,1-(t-S0)/.3):1);ftStrip('horn',9,f,(VW-w)/2,VH*.45-h/2,w,h,Math.max(0,a))}
+  const f=t<.6?0:Math.min(23,Math.floor((t-.6)/.15)),w=Math.min(VW*.92,VH*.55),h=w*444/407,a=(H.pre?1:Math.min(1,(t-.3)*3))*(t>S0?Math.max(0,1-(t-S0)/.3):1);ftStrip('horn',24,f,(VW-w)/2,VH*.45-h/2,w,h,Math.max(0,a))}
  for(let i=0;i<5;i++){const s0=S0+i*SD;if(t<s0||t>s0+SD+.35)continue;const k=(t-s0)/SD,a=Math.min(1,(t-s0)/.3)*(t>s0+SD?Math.max(0,1-(t-s0-SD)/.35):1);ftCoverF(SCN[i],9,Math.floor((t-s0)/.18),1+k*.05,a,FTFX[SCN[i]])}
  if(t>S0+.2&&t<S0+SD*2)ftCap('角笛の音色が、世界中にひびきわたる…',Math.min(1,(t-S0-.2)*3)*Math.min(1,(S0+SD*2-t)*3));
 
@@ -2021,7 +2080,7 @@ function ftHornMovie(dt){const H=G.horn;H.mv=(H.a0&&AC&&!muted)?Math.max(0,AC.cu
 function ftHcamDraw(dt){const Hc=G.hcam,H=G.horn,b=G.boss,p=G.p;Hc.t=(Hc.a0&&AC&&!muted)?AC.currentTime-Hc.a0:Hc.t+dt;const t=Hc.t,k0=t-Hc.C0;
  const k=Math.max(0,Math.min(1,(k0-.3)/(FTHBAR-.5))),e=k*k*(3-2*k),on=b&&!b.dead,bx=on?b.x:p.x,by=on?b.y-(b.h||240)*.4:p.y;G.cam.x=bx+(p.x-bx)*e;G.cam.y=by+(p.y-by)*e;
  if(k0<.45){ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='rgba(8,12,24,'+Math.max(0,1-k0/.45)+')';ctx.fillRect(0,0,VW,VH);ctx.restore()}
- if(t>=FTHEND){G.hcam=null;H.mv=-1;H.T=G.hornTest?8:HORN_T;G.state='play';G.encLive=0;$('hud').style.visibility='';toast('マリナ女王の角笛が、世界中にひびいた…',3,1);if(G.replay=='horn'){G.horn=null;G.hornDone=1;setTimeout(()=>{if(G&&G.replay=='horn')ftReplayEnd()},3200)}}}
+ if(t>=FTHEND){if(!G.replay)ftSeenSet('h');G.hcam=null;H.mv=-1;H.T=G.hornTest?8:HORN_T;G.state='play';G.encLive=0;$('hud').style.visibility='';toast('マリナ女王の角笛が、世界中にひびいた…',3,1);if(G.replay=='horn'){G.horn=null;G.hornDone=1;setTimeout(()=>{if(G&&G.replay=='horn')ftReplayEnd()},3200)}}}
 
 // ---- 時間切れ:バイソンの大群 ----
 function ftStampStart(){G.horn=null;G.hornDone=1;G.state='stamp';joy=null;$('toast').classList.remove('on');$('hud').style.visibility='hidden';
@@ -2069,7 +2128,7 @@ function ftStampDraw(dt){const M=G.stamp,H=G.house,p=G.p;M.t+=dt;const t=M.t,fro
   if(s.x<vl-260)s.done=1}
  if(!M.st||!M.st.done)any=true;
  G.shake=any&&back>vl?(front<M.x1+400?.1:.08):Math.max(0,G.shake-dt);
- if(!any){M.end+=dt;if(M.end>1.2&&!M.fo){M.fo=1;ftStampStop(1.8)}if(M.end>3.4){G.stamp=null;G.plat=null;G.state='play';G.houseInv=0;if(G.replay=='stamp')ftReplayEnd();else H.hp=0;G.camOv={x:G.cam.x,y:G.cam.y};G.keepSC=SC;$('hud').style.visibility='';G.shake=.28}}}
+ if(!any){M.end+=dt;if(M.end>1.2&&!M.fo){M.fo=1;ftStampStop(1.8)}if(M.end>3.4){if(!G.replay)ftSeenSet('s');G.stamp=null;G.plat=null;G.state='play';G.houseInv=0;if(G.replay=='stamp')ftReplayEnd();else H.hp=0;G.camOv={x:G.cam.x,y:G.cam.y};G.keepSC=SC;$('hud').style.visibility='';G.shake=.28}}}
 function ftStampRestore(){if(G.keepSC){G.keepSC=0;G.camOv=null;resize()}G.ruin=0;const S0=G.stSnap;if(!S0)return;G.towers.forEach((t,i)=>{const v=S0.tw[i];if(v){t.hp=v[0];t.broken=v[1];t.rep=v[2]}});G.fence.forEach((f,i)=>{const v=S0.fe[i];if(v){f.hp=v[0];f.broken=v[1];f.rep=v[2];f.snow=v[3]}});G.stSnap=null;G.solids=buildSolids()}
 
 /* ---- テスト版:笛と群れを見る ---- */
@@ -2132,7 +2191,7 @@ function ftFinaleDraw(dt){const F=G.fin;F.t=(F.aG0&&AC&&!muted)?Math.max(F.t,F.G
  if(F.cu){SC=F.z0*1.75;G.cam.x=P.x;G.cam.y=P.y-F.h*.5}
  if(t>=G1+1.6){G.fin=null;G.stMus=1;ftStampStart()}}
 
-function ftMarinaPoint(P,Z,ws,h0){const im=IMG.mpoint;if(!im||!im.width)return;const h=(h0||240)*1.05*Z,w=h*im.width/im.height,[x,y]=ws(P.x,P.y+P.h*.05);ctx.drawImage(im,x-w*.55,y-h,w,h)}
+function ftMarinaPoint(P,Z,ws,h0){const im=ftI('mpoint');if(!im||!im.width)return;const h=(h0||240)*1.05*Z,w=h*im.width/im.height,[x,y]=ws(P.x,P.y+P.h*.05);ctx.drawImage(im,x-w*.55,y-h,w,h)}
 
 /* ---- 復活:本編のしくみに FIRST TAKE 用の処理を足す ---- */
 const ftSpots=()=>rvSpots(),ftOutSpot=()=>rvOutSpot();
@@ -2338,13 +2397,119 @@ function begin(){recFlush();$('recs').hidden=true;planT=-1;$('pcd').textContent=
 function toTitle(){if(G&&G.state=='play')saveGame();goPage('index.html');return;if(G&&G.state=='play')saveGame();recFlush();try{sessionStorage.setItem('wara-snd',muted?'0':'1')}catch(e){}planT=-1;$('pcd').textContent='';if(G&&G.state=='play')saveGame();S.click();$('saver').hidden=true;$('gallery').hidden=true;init();G.state='title';paused=false;$('toast').classList.remove('on');show('title')}
 $('start').onclick=()=>{S.click();$('recs').hidden=true;const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont')}else{show('intro');G.state='intro'}};
 $('cnew').onclick=()=>{S.click();clearSave();show('intro');G.state='intro'};
-$('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0;ftLive=true}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='P2';mus.step=0;show(null);toast('つづきから再開!',2.2)};
-$('go').onclick=showPlan;$('retry').onclick=begin;$('again').onclick=begin;$('restart').onclick=begin;
+$('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0;ftLive=true;G.take=ftTakeGet()}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='P2';mus.step=0;show(null);toast('つづきから再開!',2.2)};
+$('go').onclick=showPlan;$('retry').onclick=$('again').onclick=$('restart').onclick=()=>startBattle();
 $('totitle').onclick=toTitle;$('otitle').onclick=toTitle;$('ctitle').onclick=toTitle;
 $('pause').onclick=()=>{S.click();setPause(true)};$('resume').onclick=()=>{S.click();setPause(false)};
-init();{if(ftDone())clearSave();const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont');G.state='intro'}else if(ftUsed()){openRecs()}else if(!FT_TEST&&Date.now()<Date.UTC(2026,11,5,19,0,0)){show(null);ftAsk('<div class=fte>🔒</div><b>バイソン F1RST TAKE</b><br>12月6日 AM 4:00 解禁','もどる').then(()=>goPage('index.html'))}else{ftTitleIn()}}let _dm=0;try{_dm=sessionStorage.getItem('ft-demo');sessionStorage.removeItem('ft-demo')}catch(e){}if(_dm=='rec')openRecs();else if(_dm=='rp-horn')ftReplay('horn');else if(_dm=='rp-stamp')ftReplay('stamp');else if(_dm=='rp-logo')ftReplay('logo');else if(_dm=='movie')ftOkura();else if(_dm=='real'){ftDemo(1);G.enc=1;G.earned=48250;G.rv=1;G.t=1503.4;ftReal()}else if(_dm=='horn')ftHornDemo();else if(_dm)ftDemo();
+init();{const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont');G.state='intro'}else{ftTitleIn()}}let _dm=0;try{_dm=sessionStorage.getItem('ft-demo');sessionStorage.removeItem('ft-demo')}catch(e){}if(_dm=='rec')openRecs();else if(_dm=='rp-horn')ftReplay('horn');else if(_dm=='rp-stamp')ftReplay('stamp');else if(_dm=='rp-logo')ftReplay('logo');else if(_dm=='movie')ftOkura();else if(_dm=='real'){ftDemo(1);G.enc=1;G.earned=48250;G.rv=1;G.t=1503.4;ftReal()}else if(_dm=='horn')ftHornDemo();else if(_dm)ftDemo();
 try{if(sessionStorage.getItem('wara-snd')=='1'){muted=false;$('snd').classList.add('on');$('snd').classList.remove('hint');if(window.__AC&&window.__AC.state!='closed'){audioInit();if(AC.resume)AC.resume();mus.next=0}else{const on=()=>{removeEventListener('pointerdown',on,true);audioInit();if(AC&&AC.resume)AC.resume();mus.next=0};addEventListener('pointerdown',on,true)}}}catch(e){}
 requestAnimationFrame(t=>{last=t;loop(t)});
+
+const DT_TEST=0;
+/* ================= くわしい結果(WAVEごとのタイム・お金・分布図・女王戦) ================= */
+const DT_K=(typeof FT_SEED!='undefined')?'ft':(typeof STG!='undefined'&&STG==2)?'s2':'s1';
+const DT_SK='wara-kusakari-bison-det-',DT_LIVE=SKEY+'-stx';
+function dtNew(){return{v:1,ws:[],wm:[],hits:{},fc:{},h:{c:{},b:{},k:{},h:{},q:{}},qT:0,qF:null,qFaint:0,qHouse:0,house:0,acc:0,part:0}}
+function dtS(){if(!G)return null;if(!G.stx){G.stx=dtNew();G.stx.part=1}return G.stx}
+function dtOn(){return !!(G&&G.state=='play'&&!G.test&&!G.demo&&!G.movie&&!G.replay)}
+function dtCell(L,x,y){const tx=Math.floor(x/T),ty=Math.floor(y/T);if(tx<0||ty<0||tx>=TW||ty>=TH)return;const i=ty*TW+tx;L[i]=(L[i]||0)+1}
+function dtQ(){const q=G&&G.boss;return q&&!q.dead?q:null}
+{const o=recStart;recStart=function(){const r=o.apply(this,arguments);if(G)G.stx=dtNew();return r}}
+{const o=startWave;startWave=function(){const r=o.apply(this,arguments);if(dtOn()){const s=dtS();s.ws[G.wave.n]=r1(G.t)}return r}}
+{const o=endWave;endWave=function(){const n=G&&G.wave?G.wave.n:0;const r=o.apply(this,arguments);if(dtOn()){const s=dtS();s.wm[n]=Math.round(G.earned||0)}return r}}
+{const o=spawnBison;spawnBison=function(type){const b=o.apply(this,arguments);if(type=='boss'&&G&&!G.test&&!G.demo&&!G.movie){const s=dtS();if(s.qF==null)s.qF=r1(G.t)}return b}}
+{const o=killBison;killBison=function(b){if(b&&b.type!='boss'&&dtOn())dtCell(dtS().h.k,b.x,b.y);return o.apply(this,arguments)}}
+{const o=hitFence;hitFence=function(f){const was=f&&f.broken;const r=o.apply(this,arguments);if(f&&!was&&f.broken&&dtOn())dtCell(dtS().h.b,f.cx,f.cy);return r}}
+{const o=hitStruct;hitStruct=function(st){if(!G||st!==G.house||!dtOn())return o.apply(this,arguments);const h0=st.hp;const r=o.apply(this,arguments);const d=h0-st.hp;if(d>0){const s=dtS();s.house+=d;if(dtQ())s.qHouse+=d}return r}}
+{const o=hurtPlayer;hurtPlayer=function(dm,fx,fy,kb){const p=G&&G.p;if(!p||p.inv>0||p.dead>0||!dtOn())return o.apply(this,arguments);
+ const s=dtS(),q=dtQ(),nq=!!(q&&hyp(fx-q.x,fy-q.y)<130);const ty=kb==420?'dash':kb==480?'stomp':kb==300?(nq&&q.st=='ring'?'ring':'fire'):'body';const k=(nq?'q_':'b_')+ty;
+ s.hits[k]=(s.hits[k]||0)+1;dtCell(s.h.h,p.x,p.y);const r=o.apply(this,arguments);if(p.dead>0){s.fc[k]=(s.fc[k]||0)+1;if(q)s.qFaint++}return r}}
+{const o=update;update=function(dt){const r=o.apply(this,arguments);if(dtOn()){const s=dtS();if(dtQ())s.qT+=dt;s.acc+=dt;if(s.acc>=.5){s.acc-=.5;for(const b of G.bis){if(b.dead)continue;dtCell(b.type=='boss'?s.h.q:s.h.c,b.x,b.y)}}}return r}}
+{const o=saveGame;saveGame=function(){const r=o.apply(this,arguments);try{if(G&&G.stx&&G.state=='play'&&!G.test&&!G.demo&&!G.movie&&localStorage.getItem(SKEY))localStorage.setItem(DT_LIVE,JSON.stringify(G.stx))}catch(e){}return r}}
+{const o=clearSave;clearSave=function(){const r=o.apply(this,arguments);try{localStorage.removeItem(DT_LIVE)}catch(e){}return r}}
+{const o=loadGame;loadGame=function(){const r=o.apply(this,arguments);let x=null;try{x=JSON.parse(localStorage.getItem(DT_LIVE)||'null')}catch(e){}if(G){if(x&&x.h){G.stx=x}else{G.stx=dtNew();G.stx.part=1}}return r}}
+function dtSp(o){return Object.entries(o||{}).map(([i,v])=>[+i,v])}
+function dtMap(){const m=[];for(let i=0;i<TW*TH;i++)m.push(RT[i]<0?0:(G.U&&G.U[i]?2:1));
+ return{T,TW,TH,m:m.join(''),f:G.fence.map(f=>[f.x0,f.y0,f.x1,f.y1].map(v=>Math.round(v))),hs:[G.house.x,G.house.y,G.house.w,G.house.h].map(v=>Math.round(v))}}
+function dtBuild(s){return{v:1,k:DT_K,d:Date.now(),t:r1(G.t),rv:G.rv||0,pen:PEN,laps:(G.laps||[]).map(v=>v==null?null:r1(v)),ws:s.ws,wm:s.wm,earned:Math.round(G.earned||0),mh:moneyHTML(0),
+ kills:G.kills,faints:G.faints,fix:G.fixN||0,hp:Math.max(0,Math.round(G.house.hp/G.house.max*100)),map:dtMap(),
+ h:{c:dtSp(s.h.c),b:dtSp(s.h.b),k:dtSp(s.h.k),h:dtSp(s.h.h),q:dtSp(s.h.q)},hits:s.hits,fc:s.fc,qT:r1(s.qT),qF:s.qF,qFaint:s.qFaint,
+ qHouse:Math.round(s.qHouse/G.house.max*100),house:Math.round(s.house/G.house.max*100),part:s.part}}
+function dtGet(k){try{return JSON.parse(localStorage.getItem(DT_SK+k)||'null')}catch(e){return null}}
+function dtSave(r){const s=dtS();s.wm[LASTW]=Math.round(G.earned||0);const rec=dtBuild(s);const D=dtGet(DT_K)||{};D.last=rec;if((r&&r.nb)||!D.best)D.best=rec;try{localStorage.setItem(DT_SK+DT_K,JSON.stringify(D))}catch(e){}}
+{const o=recClear;recClear=function(){const r=o.apply(this,arguments);try{if(G&&!G.test&&!G.demo&&!G.movie)dtSave(r)}catch(e){}return r}}
+
+/* ---- テスト版用サンプル ---- */
+function dtSample(){const rnd2=(a,b)=>a+Math.random()*(b-a);const s=dtNew();const laps=[0];let t=0,e=0;s.wm[0]=0;
+ for(let n=1;n<=LASTW;n++){const d=n<LASTW?rnd2(62,92):rnd2(110,170);s.ws[n]=r1(t+d*rnd2(.35,.5));t+=d;laps[n]=r1(t);e+=rnd2(900,2200)*(n<LASTW?1:1.8);s.wm[n]=Math.round(e)}
+ const add=(L,x,y,k)=>{for(let i=0;i<k;i++)dtCell(L,x+rnd2(-130,130),y+rnd2(-130,130))};
+ for(const f of G.fence){const w=Math.random()<.3?40:6;add(s.h.c,f.cx+(f.nx||0)*120,f.cy+(f.ny||0)*120,w);if(Math.random()<.25){dtCell(s.h.b,f.cx,f.cy);add(s.h.c,f.cx-(f.nx||0)*150,f.cy-(f.ny||0)*150,30)}}
+ const H=G.house;add(s.h.c,H.x+H.w/2,H.y+H.h/2,60);add(s.h.k,H.x+H.w/2,H.y+H.h/2,70);add(s.h.h,H.x+H.w/2,H.y+H.h,25);add(s.h.q,H.x+H.w/2,H.y-200,90);
+ s.hits={b_body:18,b_dash:5,q_body:3,q_dash:4,q_stomp:2};if(DT_K!='s1'){s.hits.q_fire=6;s.hits.q_ring=2}s.fc={q_dash:1,b_body:1};
+ s.qF=r1(laps[LASTW-1]+20);s.qT=r1(laps[LASTW]-s.qF-5);s.qFaint=1;s.qHouse=G.house.max*.31;s.house=G.house.max*.52;
+ const G0={t:G.t,laps:G.laps,earned:G.earned,rv:G.rv};G.t=laps[LASTW];G.laps=laps;G.earned=e;G.rv=1;const r=dtBuild(s);Object.assign(G,G0);r.sample=1;r.earned=Math.round(e);r.kills=170;r.faints=2;r.fix=6;r.hp=64;return r}
+
+/* ---- 画面 ---- */
+document.getElementById('stage').insertAdjacentHTML('beforeend',`<div class="layer page" id="dtl" hidden>
+ <div class="phd"><button class="round" id="dtx" aria-label="もどる"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2A1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="outline">くわしい結果</span></div>
+ <div class="ppanel"><div class="dts" id="dts"></div><div class="dttab" id="dttab"><button data-t="t" class="on">タイム</button><button data-t="m">お金</button><button data-t="h">分布図</button><button data-t="q">女王戦</button></div><div id="dtb"></div></div></div>`);
+{const cl=document.querySelector('#clear .btns');if(cl)cl.insertAdjacentHTML('beforebegin','<button class="dtbtn" id="cdet">📊 くわしい結果を見る</button>');
+ const rb=document.getElementById('rbest');if(rb)rb.insertAdjacentHTML('afterend','<div class="dtrec" id="rdet" hidden></div>')}
+let DTR=null,DTB=null,DTT='t',DTL='c';
+const dtF=s=>s==null?'ー':fmtT(Math.max(0,s));
+const dtD=d=>(d>0?'+':'−')+Math.abs(d).toFixed(1)+'秒';
+const dtY=v=>'¥'+Math.round(v||0).toLocaleString();
+function dtOpen(k,which){let D=dtGet(k);if((!D||!D[which])&&DT_TEST){const r=dtSample();D={last:r,best:r}}if(!D||!D[which])return;
+ DTR=D[which];DTB=(which=='last'&&D.best&&D.best.d!=DTR.d)?D.best:null;S.click&&S.click();
+ $('dts').innerHTML='<b>'+(which=='best'?'ベストの回':'直前の回')+'</b> '+fmtD(DTR.d)+'<br>クリアタイム '+fmtT(DTR.t)+(DTR.rv?' ・ 復活'+DTR.rv+'回 → 記録 '+fmtT(DTR.t+DTR.rv*(DTR.pen||60)):' ・ 復活なし')+(DTR.sample?'<br><small>※テスト版のサンプルデータです</small>':'')+(DTR.part?'<br><small>※途中から記録したので、一部のデータが足りません</small>':'');
+ $('dtl').hidden=false;dtTab('t')}
+function dtTab(t){DTT=t;for(const b of $('dttab').children)b.classList.toggle('on',b.dataset.t==t);const R=DTR,el=$('dtb');if(!R)return;
+ if(t=='t')el.innerHTML=dtTime(R);else if(t=='m')el.innerHTML=dtMoney(R);else if(t=='h'){el.innerHTML=dtHeatUI(R);dtHeat(R,DTL)}else el.innerHTML=dtBoss(R);el.scrollTop=0}
+function dtWL(R,n){return n==LASTW?(R.k=='ft'?'ラスト':'女王'):'WAVE '+n}
+function dtTime(R){const L=R.laps||[];const seg=[];let prev=0,mx=1,sf=0,sp=0;
+ for(let n=1;n<L.length;n++){if(L[n]==null){prev=null;continue}const d=prev==null?null:L[n]-prev,f=R.ws&&R.ws[n]!=null?L[n]-R.ws[n]:null;seg.push({n,d,f,c:L[n]});if(d!=null){mx=Math.max(mx,d);if(f!=null){sf+=f;sp+=d-f}}prev=L[n]}
+ let h='<p class="dtnote">バーの<b class="dtk1">濃い部分</b>がバイソンと戦っていた時間、<b class="dtk2">うすい部分</b>が準備の時間です。'+(DTB?'右はベストの回と比べた経過時間の差です。':'')+'</p><div class="dttl">';
+ for(const x of seg){const w=x.d!=null?x.d/mx*100:0,fw=x.d&&x.f!=null?x.f/x.d*100:0;let df='';if(DTB&&DTB.laps&&DTB.laps[x.n]!=null){const v=x.c-DTB.laps[x.n];df='<em class="'+(v<=0?'up':'dn')+'">'+dtD(v)+'</em>'}
+  h+='<div class="dtw"><span class="dtn">'+dtWL(R,x.n)+'</span><div class="dtbar"><i style="width:'+w+'%"><u style="width:'+fw+'%"></u></i></div><b>'+(x.d!=null?dtF(x.d):'ー')+'</b><small>'+dtF(x.c)+'</small>'+df+'</div>'}
+ h+='</div><div class="stats dtst"><span>クリアタイム</span><b>'+fmtT(R.t)+'</b>'+(sf?'<span>戦っていた時間</span><b>'+fmtT(sf)+'</b><span>準備の時間</span><b>'+fmtT(sp)+'</b>':'')+'<span>いちばん長かったWAVE</span><b>'+(seg.filter(x=>x.d!=null&&x.n<LASTW).sort((a,b)=>b.d-a.d).map(x=>'WAVE '+x.n+'('+dtF(x.d)+')')[0]||'ー')+'</b></div>';return h}
+function dtMoney(R){let h='<div class="tzm">'+(R.mh||'')+'</div><div class="stats dtst"><span>かせいだお金</span><b>'+dtY(R.earned)+'</b><span>1分あたり</span><b>'+dtY(R.earned/Math.max(1,R.t/60))+'</b></div><div class="rsec">WAVEごとにかせいだお金</div><div class="dttl">';
+ const W=R.wm||[];const rows=[];let pe=0,mx=1;for(let n=1;n<=LASTW;n++){if(W[n]==null){pe=null;continue}if(pe!=null){rows.push([n,W[n]-pe]);mx=Math.max(mx,W[n]-pe)}pe=W[n]}
+ for(const[n,v]of rows)h+='<div class="dtw"><span class="dtn">'+dtWL(R,n)+'</span><div class="dtbar m"><i style="width:'+(v/mx*100)+'%"></i></div><b>'+dtY(v)+'</b></div>';
+ if(!rows.length)h+='<p class="dtnote">データがありません</p>';return h+'</div><p class="dtnote">WAVE 1はゲーム開始からWAVE 1を撃退するまで、'+(R.k=='ft'?'ラスト':'女王')+'は最後のWAVEのあとからクリアまでです。</p>'}
+const DT_LY=[['c','バイソンがいた場所'],['b','壊された柵'],['k','たおした場所'],['h','攻撃を受けた場所'],['q','女王がいた場所']];
+function dtHeatUI(R){const L=DT_LY.find(x=>x[0]==DTL);let tot=0;for(const[,v]of(R.h[DTL]||[]))tot+=v;
+ const cnt=DTL=='b'?'合計 '+tot+'回':DTL=='k'?'合計 '+tot+'頭':DTL=='h'?'合計 '+tot+'回':'';
+ return '<div class="dtch">'+DT_LY.map(([k,n])=>'<button data-l="'+k+'" class="'+(k==DTL?'on':'')+'">'+n+'</button>').join('')+'</div><canvas id="dtcv"></canvas><div class="dtlg"><span>少ない</span><i></i><span>多い</span>'+(cnt?'<b>'+cnt+'</b>':'')+'</div><p class="dtnote">'+({c:'バイソンがどこに多くいたかを、0.5秒ごとに記録しています。',b:'柵が壊された場所です。',k:'ふつうのバイソンをたおした場所です。',h:'わらびーが攻撃を受けた場所です。',q:'女王がどこにいたかを、0.5秒ごとに記録しています。'})[DTL]+'</p>'}
+function dtHeat(R,L){const cv=$('dtcv');if(!cv)return;const M=R.map,tw=M.TW,th=M.TH,T_=M.T;let x0=1e9,y0=1e9,x1=-1,y1=-1;
+ for(let i=0;i<tw*th;i++)if(M.m[i]!='0'){const x=i%tw,y=(i/tw)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ const mg=3;x0=Math.max(0,x0-mg);y0=Math.max(0,y0-mg);x1=Math.min(tw-1,x1+mg);y1=Math.min(th-1,y1+mg);const cw=x1-x0+1,ch=y1-y0+1;
+ const W=Math.min(cv.parentNode.clientWidth||300,380),cs=W/cw,H=ch*cs,dp=2;cv.width=W*dp;cv.height=H*dp;cv.style.width=W+'px';cv.style.height=H+'px';const c=cv.getContext('2d');c.scale(dp,dp);
+ const sn=R.k!='s1',col={0:sn?'#D3DEE8':'#C6D6AE',1:sn?'#EAF1F7':'#A9C98A',2:sn?'#FFFFFF':'#E8D2A2'};
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){c.fillStyle=col[M.m[y*tw+x]];c.fillRect((x-x0)*cs,(y-y0)*cs,cs+.6,cs+.6)}
+ const g=new Float32Array(tw*th);for(const[i,v]of(R.h[L]||[]))g[i]=v;const b=new Float32Array(tw*th);let mx=0;
+ for(let y=0;y<th;y++)for(let x=0;x<tw;x++){let s=0,w=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=tw||yy>=th)continue;const k=dx&&dy?.3:(dx||dy)?.55:1;s+=g[yy*tw+xx]*k;w+=k}b[y*tw+x]=s/w;mx=Math.max(mx,s/w)}
+ if(mx>0)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const v=b[y*tw+x]/mx;if(v<.04)continue;const a=Math.sqrt(v);c.fillStyle='hsla('+(55-55*a)+',95%,'+(55-8*a)+'%,'+(.2+.5*a)+')';c.beginPath();c.arc((x-x0+.5)*cs,(y-y0+.5)*cs,cs*(.55+.35*a),0,7);c.fill()}
+ c.strokeStyle=sn?'#5E7487':'#8A5E3A';c.lineWidth=2.5;c.lineCap='round';for(const f of M.f){c.beginPath();c.moveTo((f[0]/T_-x0)*cs,(f[1]/T_-y0)*cs);c.lineTo((f[2]/T_-x0)*cs,(f[3]/T_-y0)*cs);c.stroke()}
+ const hs=M.hs;c.fillStyle='#55606E';c.fillRect((hs[0]/T_-x0)*cs,(hs[1]/T_-y0)*cs,hs[2]/T_*cs,hs[3]/T_*cs);c.fillStyle='#FFF';c.font='900 '+Math.max(9,cs*.7)+'px '+getComputedStyle(document.body).fontFamily;c.textAlign='center';c.textBaseline='middle';c.fillText('家',((hs[0]+hs[2]/2)/T_-x0)*cs,((hs[1]+hs[3]/2)/T_-y0)*cs);
+ c.strokeStyle='#3A2A1E';c.lineWidth=2;c.strokeRect(1,1,W-2,H-2)}
+function dtBoss(R){const H=R.hits||{},F=R.fc||{},nm={body:'体当たり',dash:'突進',stomp:'ドスン',fire:'火を吹く',ring:'回りながら火'},ks=R.k=='s1'?['body','dash','stomp']:['body','dash','stomp','fire','ring'];
+ let h='<div class="stats dtst"><span>女王が来た時間</span><b>'+(R.qF!=null?fmtT(R.qF):'ー')+'</b><span>女王と戦っていた時間</span><b>'+dtF(R.qT)+'</b><span>女王戦でたおれた回数</span><b>'+(R.qFaint||0)+'回</b><span>女王戦で家が受けたダメージ</span><b>'+(R.qHouse||0)+'%</b></div>';
+ h+='<div class="rsec">女王から受けた攻撃</div><div class="stats dtst">'+ks.map(k=>'<span>'+nm[k]+'</span><b>'+(H['q_'+k]||0)+'回</b>').join('')+'</div>';
+ const bt=Object.keys(H).filter(k=>k.startsWith('b_')).reduce((a,k)=>a+H[k],0);
+ h+='<div class="rsec">ゲーム全体</div><div class="stats dtst"><span>バイソンから受けた攻撃</span><b>'+bt+'回</b><span>家が受けたダメージ(合計)</span><b>'+(R.house||0)+'%</b><span>直した柵</span><b>'+(R.fix||0)+'か所</b><span>たおしたバイソン</span><b>'+(R.kills||0)+'頭</b></div>';
+ const fc=Object.entries(F).sort((a,b)=>b[1]-a[1]);h+='<div class="rsec">たおれた原因</div><div class="stats dtst">'+(fc.length?fc.map(([k,v])=>'<span>'+(k[0]=='q'?'女王の':'バイソンの')+nm[k.slice(2)]+'</span><b>'+v+'回</b>').join(''):'<span>たおれなかった!</span><b>0回</b>')+'</div>';
+ return h+'<p class="dtnote">家のダメージは、家の体力の何%ぶんかで表しています(直した分も足しているので100%をこえることもあります)。</p>'}
+document.getElementById('dttab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.click&&S.click();dtTab(b.dataset.t)});
+document.getElementById('dtb').addEventListener('click',e=>{const b=e.target.closest('.dtch button');if(!b)return;S.click&&S.click();DTL=b.dataset.l;dtTab('h')});
+document.getElementById('dtx').onclick=()=>{S.click&&S.click();$('dtl').hidden=true};
+{const b=document.getElementById('cdet');if(b)b.onclick=()=>dtOpen(DT_K,'last')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="detail"]');if(b)dtOpen(DT_K,'last')});
+function dtRecKey(){if(DT_K=='s1'&&typeof RCH!='undefined'&&$('rch')&&!$('rch').hidden)return RCH==3?'ft':RCH==2?'s2':'s1';return DT_K}
+function dtRecBtns(){const el=$('rdet');if(!el)return;const k=dtRecKey(),D=(dtGet(k)||(DT_TEST?{sample:1}:null));if(!D){el.hidden=true;return}
+ el.innerHTML='<div class="rsec">くわしい結果</div><div class="dtrb">'+((D.best||D.sample)?'<button class="btn sub" data-w="best">🏆 ベストの回</button>':'')+((D.last||D.sample)?'<button class="btn sub" data-w="last">🕒 直前の回</button>':'')+'</div>';el.hidden=false;
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>dtOpen(k,b.dataset.w))}
+{const o=openRecs;openRecs=function(){const r=o.apply(this,arguments);try{dtRecBtns()}catch(e){}return r}}
+
 }
 </script>
 </body>
