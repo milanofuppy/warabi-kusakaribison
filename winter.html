@@ -1487,7 +1487,7 @@ function moneyHTML(lose){const e=G.ex||{},N=v=>Math.round(v||0),Y=v=>'¥'+N(v).t
 function heroHTML(rc){let tag='',tx;if(G.test)tx='テストプレイ';else if(rc.nb){tag='自己ベスト更新!';tx=rc.diff==null?'はじめての記録!':'前回より '+fmtT(-rc.diff)+' はやい'}else tx=rc.diff>0?'ベストまで あと '+fmtT(rc.diff):'ベストと同じタイム!';
  return '<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i><div class="hl">クリアタイム</div><div class="hn">'+fmtT(r1(G.t))+'</div>'+(G.test?'':(G.rv?'<div class="rv">復活'+G.rv+'回 +'+G.rv*PEN/60+'分 → 記録 '+fmtT(r1(G.t)+G.rv*PEN)+'</div>':'<div class="rv ok">復活なし!</div>'))+'<div class="tzpl">'+(tag?'<div class="pt">'+tag+'</div>':'')+'<div class="pi">'+tx+'</div></div>'}
 function openTipz(){S.click();tzDraw();$('zpop').hidden=true;show('tipz')}
-function tzDraw(){const seen=new Set(TZ.s);$('zbar').style.width=(seen.size/TIPS.length*100)+'%';$('zcnt').textContent='見つけたTips '+seen.size+' / '+TIPS.length;
+function tzDraw(){const seen=new Set(TIPS.map((t,i)=>i));$('zbar').style.width=(seen.size/TIPS.length*100)+'%';$('zcnt').textContent='見つけたTips '+seen.size+' / '+TIPS.length;
  $('zgrid').innerHTML=TIPS.map((t,i)=>{if(tzF=='g'&&t.s==9||tzF=='t'&&t.s!=9)return '';return seen.has(i)?'<button class="k'+t.s+(TZ.n.includes(i)?' nw':'')+'" data-z="'+i+'">'+(i+1)+'<small>'+tzEsc(t.t)+'</small></button>':'<button class="lk" disabled>'+(i+1)+'<small>?</small></button>'}).join('');
  for(const b of $('ztabs').children)b.classList.toggle('on',b.dataset.f==tzF)}
 $('rtips').onclick=openTipz;$('zback').onclick=()=>{openRecs()};
