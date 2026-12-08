@@ -327,7 +327,7 @@ button{font-family:var(--font);color:var(--ink)}
 .ftfs{margin:4px 0 12px;padding:10px 10px 4px;border:2.5px dashed #9e5c2b;border-radius:16px;background:rgba(255,248,232,.7)}.ftfh{font-weight:900;font-size:14px;margin-bottom:6px;text-align:left}.ftfh small{display:inline-block;margin-left:8px;font-size:11px;color:#fff;background:#9e5c2b;border-radius:999px;padding:1px 8px;vertical-align:1px}
 #rankov{position:absolute;inset:0;z-index:8;background:#FFF6E2}#rankov[hidden]{display:none}#adov{position:absolute;inset:0;z-index:9;background:#000}#adov[hidden]{display:none}#adov iframe{width:100%;height:100%;border:0;display:block}#rankov iframe{width:100%;height:100%;border:0;display:block}
 </style>
-</head>
+<style>html.pwa body{padding-top:22px}html.pwa #stage{height:calc(100dvh - 34px);width:min(calc(100vw - 12px),calc((100dvh - 34px)*.62))}</style><script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}</script></head>
 <body>
 <div id="stage">
 <canvas id="cv" aria-label="草刈りバイソン。ドラッグでわらびーを動かす"></canvas>
@@ -353,7 +353,7 @@ button{font-family:var(--font);color:var(--ink)}
 <div class="layer" id="title">
   <div class="logo"><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
-  <div class="ver">Ver.11.2</div>
+  <div class="ver">Ver.11.3</div>
 </div>
 
 <div class="layer" id="intro" hidden>
@@ -1745,7 +1745,7 @@ const REW3=[['reward_ft_horn.png','角笛を吹くマリナ女王'],['reward_ft_
 $('rrank').onclick=()=>{S.click();let ov=$('rankov');if(!ov){ov=document.createElement('div');ov.id='rankov';$('stage').appendChild(ov)}ov.innerHTML='<iframe src="rank.html?in=1" title="最速記録ランキング"></iframe>';ov.hidden=false};
 let _adNext=null;
 function adDuck(on){if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}
-function adMaybe(next){if(Math.random()>=1/3){next();return}let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
+function adMaybe(next){if(Math.random()>=.7){next();return}let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
  const k=['pote','bodi','renda'][n%3];S.click();let ov=$('adov');if(!ov){ov=document.createElement('div');ov.id='adov';$('stage').appendChild(ov)}
  ov.innerHTML='<iframe src="ad/index.html?embed=1&k='+k+'&snd='+(muted?0:1)+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;_adNext=next;adDuck(1)}
 window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object')return;const ov=$('rankov');

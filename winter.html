@@ -297,7 +297,7 @@ button{font-family:var(--font);color:var(--ink)}
 .dtrb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
 .dtrb .btn{font-size:13px;min-height:40px;padding:6px 4px}
 </style>
-</head>
+<style>html.pwa body{padding-top:22px}html.pwa #stage{height:calc(100dvh - 34px);width:min(calc(100vw - 12px),calc((100dvh - 34px)*.62))}</style><script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}</script></head>
 <body>
 <div id="stage">
 <canvas id="cv" aria-label="雪かきバイソン。ドラッグでわらびーを動かす"></canvas>

@@ -394,7 +394,7 @@ button{font-family:var(--font);color:var(--ink)}
 .dtrb .btn{font-size:13px;min-height:40px;padding:6px 4px}
 #adov{position:absolute;inset:0;z-index:9;background:#000}#adov[hidden]{display:none}#adov iframe{width:100%;height:100%;border:0;display:block}
 </style>
-</head>
+<style>html.pwa body{padding-top:22px}html.pwa #stage{height:calc(100dvh - 34px);width:min(calc(100vw - 12px),calc((100dvh - 34px)*.62))}</style><script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}</script></head>
 <body>
 <div id="stage">
 <canvas id="cv" aria-label="雪かきバイソン。ドラッグでわらびーを動かす"></canvas>
@@ -1776,7 +1776,7 @@ $('ftfx').addEventListener('click',e=>{const a=e.target&&e.target.dataset&&e.tar
  if(a=='photo'){S.click();ftPhoto()}else if(a=='title'){adMaybe(()=>{S.click();toTitle()})}else if(a=='again'){adMaybe(()=>startBattle())}});
 let _adNext=null;
 function adDuck(on){if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}
-function adMaybe(next){if(Math.random()>=1/3){next();return}let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
+function adMaybe(next){if(Math.random()>=.7){next();return}let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
  const k=['pote','bodi','renda'][n%3];S.click();let ov=$('adov');if(!ov){ov=document.createElement('div');ov.id='adov';$('stage').appendChild(ov)}
  ov.innerHTML='<iframe src="ad/index.html?embed=1&k='+k+'&snd='+(muted?0:1)+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;_adNext=next;adDuck(1)}
 window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object'||d.ad!='close')return;const a=$('adov');if(a){a.hidden=true;a.innerHTML=''}adDuck(0);const f=_adNext;_adNext=null;if(f)f()});
