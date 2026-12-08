@@ -297,7 +297,7 @@ button{font-family:var(--font);color:var(--ink)}
 .dtrb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
 .dtrb .btn{font-size:13px;min-height:40px;padding:6px 4px}
 </style>
-<style>html.pwa body{padding-top:22px}html.pwa #stage{height:calc(100dvh - 34px);width:min(calc(100vw - 12px),calc((100dvh - 34px)*.62))}</style><script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}</script></head>
+<style>html.pwa body{padding-top:22px}html.pwa #stage{height:calc(100dvh - 34px);width:min(calc(100vw - 12px),calc((100dvh - 34px)*.62))}</style><script>try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}</script><style>#adov{position:absolute;inset:0;z-index:30;background:#000}#adov[hidden]{display:none}#adov iframe{width:100%;height:100%;border:0;display:block}</style></head>
 <body>
 <div id="stage">
 <canvas id="cv" aria-label="雪かきバイソン。ドラッグでわらびーを動かす"></canvas>
@@ -1647,7 +1647,7 @@ function loadGame(d){init();G.ex=d.ex||{g:0,m:0,o:d.earned||0,b:0,r:0,l:0};G.rvL
  G.laps=d.laps||[];G.fT=G.t;G.fK=G.kills;G.fE=G.earned;const ln=G.laps.length-1;lapShow(ln>0&&G.laps[ln]!=null?ln:null)}
 addEventListener('pagehide',saveGame);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame()});
 function goPage(u){try{if(G&&G.state=='play')saveGame()}catch(e){}try{sessionStorage.setItem('wara-snd',muted?'0':'1')}catch(e){}if(!muted){audioInit();if(AC&&AC.resume)AC.resume()}
- fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{window.__pg++;try{musBus&&musBus.disconnect();sfxBus&&sfxBus.disconnect()}catch(e){}document.open();document.write(t);document.close()}).catch(()=>{location.href=u})}
+ fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{window.__pg++;try{musBus&&musBus.disconnect();sfxBus&&sfxBus.disconnect()}catch(e){}document.open();document.write(t);document.close()}).catch(()=>{location.href=u})}
 function setPause(v){paused=v;if(v&&G.state=='play')$('ptips').innerHTML=tipHTML(pickTip());show(v?'pmenu':null);joy=null}
 let last=0;
 function loop(ts){if(!alive())return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
@@ -1721,8 +1721,16 @@ function toTitle(){if(G&&G.state=='play')saveGame();recFlush();try{sessionStorag
 $('start').onclick=()=>{S.click();$('recs').hidden=true;const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont')}else{show('intro');G.state='intro'}};
 $('cnew').onclick=()=>{S.click();clearSave();show('intro');G.state='intro'};
 $('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='P2';mus.step=0;show(null);toast('つづきから再開!',2.2)};
-$('go').onclick=showPlan;$('retry').onclick=begin;$('again').onclick=begin;$('restart').onclick=begin;
-$('totitle').onclick=toTitle;$('otitle').onclick=toTitle;$('ctitle').onclick=toTitle;
+$('go').onclick=showPlan;$('retry').onclick=()=>adMaybe(begin);$('again').onclick=()=>adMaybe(begin);$('restart').onclick=begin;
+let _adNext=null;try{if(/adtest/.test(location.search))sessionStorage.setItem('wara-adtest','1')}catch(e){}
+function adDuck(on){try{if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}catch(e){}}
+function adMaybe(next,pr){let T=0;try{T=sessionStorage.getItem('wara-adtest')=='1'}catch(e){}if(!T&&Math.random()>=(pr||.7)){next();return}
+ try{let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
+ const k=['pote','bodi','renda'][n%3];try{S.click()}catch(e){}let ov=document.getElementById('adov');if(!ov){ov=document.createElement('div');ov.id='adov';document.getElementById('stage').appendChild(ov)}
+ ov.innerHTML='<iframe src="ad/index.html?embed=1&k='+k+'&snd='+(muted?0:1)+'&v='+Date.now()+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;_adNext=next;adDuck(1)}
+ catch(err){if(T){const d=document.createElement('div');d.textContent='AD ERR: '+err;d.style.cssText='position:fixed;left:0;right:0;top:40%;z-index:99;background:#fff;color:#c00;padding:10px;font-size:13px';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}next()}}
+window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object'||d.ad!='close'||!_adNext&&!document.getElementById('adov'))return;const a=document.getElementById('adov');if(a){a.hidden=true;a.innerHTML=''}adDuck(0);const f=_adNext;_adNext=null;if(f)f()});
+$('totitle').onclick=()=>adMaybe(toTitle,1/3);$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle);
 $('pause').onclick=()=>{S.click();setPause(true)};$('resume').onclick=()=>{S.click();setPause(false)};
 init();{const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont');G.state='intro'}else{show('intro');G.state='intro'}}
 try{if(sessionStorage.getItem('wara-snd')=='1'){muted=false;$('snd').classList.add('on');$('snd').classList.remove('hint');if(window.__AC&&window.__AC.state!='closed'){audioInit();if(AC.resume)AC.resume();mus.next=0}else{const on=()=>{removeEventListener('pointerdown',on,true);audioInit();if(AC&&AC.resume)AC.resume();mus.next=0};addEventListener('pointerdown',on,true)}}}catch(e){}
