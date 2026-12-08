@@ -392,6 +392,7 @@ button{font-family:var(--font);color:var(--ink)}
 .dtbtn:active{transform:translateY(2px);box-shadow:none}
 .dtrb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
 .dtrb .btn{font-size:13px;min-height:40px;padding:6px 4px}
+#adov{position:absolute;inset:0;z-index:9;background:#000}#adov[hidden]{display:none}#adov iframe{width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
@@ -1772,7 +1773,13 @@ function ftFill(v,real){
   `<div class="bt"><button class="b1" data-a="photo">写真に保存</button><button class="b2" data-a="title">タイトルへ</button></div>`+(real?'<div class="bt2"><button class="b2" data-a="again">もう一回あそぶ</button><button class="b2" data-a="detail">📊 くわしい結果</button></div>':'');
  requestAnimationFrame(()=>{const c=ftQ('.fxcard'),f=$('ftfx').getBoundingClientRect(),r=c.getBoundingClientRect();ftQ('.fxtbar').style.height=Math.max(0,r.top-f.top+40)+'px'})}
 $('ftfx').addEventListener('click',e=>{const a=e.target&&e.target.dataset&&e.target.dataset.a;if(!a||ftBusy)return;
- if(a=='photo'){S.click();ftPhoto()}else if(a=='title'){S.click();toTitle()}else if(a=='again'){startBattle()}});
+ if(a=='photo'){S.click();ftPhoto()}else if(a=='title'){adMaybe(()=>{S.click();toTitle()})}else if(a=='again'){adMaybe(()=>startBattle())}});
+let _adNext=null;
+function adDuck(on){if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}
+function adMaybe(next){if(Math.random()>=1/3){next();return}let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
+ const k=['pote','bodi','renda'][n%3];S.click();let ov=$('adov');if(!ov){ov=document.createElement('div');ov.id='adov';$('stage').appendChild(ov)}
+ ov.innerHTML='<iframe src="ad/index.html?embed=1&k='+k+'&snd='+(muted?0:1)+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;_adNext=next;adDuck(1)}
+window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object'||d.ad!='close')return;const a=$('adov');if(a){a.hidden=true;a.innerHTML=''}adDuck(0);const f=_adNext;_adNext=null;if(f)f()});
 
 /* ---- アンコールの準備(先に保存しておく) ---- */
 function ftEncSetup(){const H=G.house,p=G.p;H.hp=H.max;if(p.dead>0){const cl=G.clinic;p.dead=0;p.x=cl.built?cl.zx:HOME.x;p.y=cl.built?cl.zy:HOME.y+30;p.kx=p.ky=0}p.hp=p.max;G.enc=1;G.bis=[];G.boss=null;G.bossDead=false;G.clearT=0;if(G.rings)G.rings.length=0;
@@ -2399,8 +2406,8 @@ function toTitle(){if(G&&G.state=='play')saveGame();goPage('index.html');return;
 $('start').onclick=()=>{S.click();$('recs').hidden=true;const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont')}else{show('intro');G.state='intro'}};
 $('cnew').onclick=()=>{S.click();clearSave();show('intro');G.state='intro'};
 $('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0;ftLive=true;G.take=ftTakeGet()}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='P2';mus.step=0;show(null);toast('つづきから再開!',2.2)};
-$('go').onclick=showPlan;$('retry').onclick=$('again').onclick=$('restart').onclick=()=>startBattle();
-$('totitle').onclick=toTitle;$('otitle').onclick=toTitle;$('ctitle').onclick=toTitle;
+$('go').onclick=showPlan;$('retry').onclick=$('again').onclick=()=>adMaybe(()=>startBattle());$('restart').onclick=()=>startBattle();
+$('totitle').onclick=toTitle;$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle);
 $('pause').onclick=()=>{S.click();setPause(true)};$('resume').onclick=()=>{S.click();setPause(false)};
 init();{const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont');G.state='intro'}else{ftTitleIn()}}let _dm=0;try{_dm=sessionStorage.getItem('ft-demo');sessionStorage.removeItem('ft-demo')}catch(e){}if(_dm=='rec')openRecs();else if(_dm=='rp-horn')ftReplay('horn');else if(_dm=='rp-stamp')ftReplay('stamp');else if(_dm=='rp-logo')ftReplay('logo');else if(_dm=='movie')ftOkura();else if(_dm=='real'){ftDemo(1);G.enc=1;G.earned=48250;G.rv=1;G.t=1503.4;ftReal()}else if(_dm=='horn')ftHornDemo();else if(_dm)ftDemo();
 try{if(sessionStorage.getItem('wara-snd')=='1'){muted=false;$('snd').classList.add('on');$('snd').classList.remove('hint');if(window.__AC&&window.__AC.state!='closed'){audioInit();if(AC.resume)AC.resume();mus.next=0}else{const on=()=>{removeEventListener('pointerdown',on,true);audioInit();if(AC&&AC.resume)AC.resume();mus.next=0};addEventListener('pointerdown',on,true)}}}catch(e){}

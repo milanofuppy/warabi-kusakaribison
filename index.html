@@ -325,7 +325,7 @@ button{font-family:var(--font);color:var(--ink)}
 .dtrb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
 .dtrb .btn{font-size:13px;min-height:40px;padding:6px 4px}
 .ftfs{margin:4px 0 12px;padding:10px 10px 4px;border:2.5px dashed #9e5c2b;border-radius:16px;background:rgba(255,248,232,.7)}.ftfh{font-weight:900;font-size:14px;margin-bottom:6px;text-align:left}.ftfh small{display:inline-block;margin-left:8px;font-size:11px;color:#fff;background:#9e5c2b;border-radius:999px;padding:1px 8px;vertical-align:1px}
-#rankov{position:absolute;inset:0;z-index:8;background:#FFF6E2}#rankov[hidden]{display:none}#rankov iframe{width:100%;height:100%;border:0;display:block}
+#rankov{position:absolute;inset:0;z-index:8;background:#FFF6E2}#rankov[hidden]{display:none}#adov{position:absolute;inset:0;z-index:9;background:#000}#adov[hidden]{display:none}#adov iframe{width:100%;height:100%;border:0;display:block}#rankov iframe{width:100%;height:100%;border:0;display:block}
 </style>
 </head>
 <body>
@@ -353,7 +353,7 @@ button{font-family:var(--font);color:var(--ink)}
 <div class="layer" id="title">
   <div class="logo"><span class="outline">わらびーの</span><br><b class="outline">草刈りバイソン</b></div>
   <div class="btns"><button class="btn" id="start">はじめる</button><button class="btn sub" id="recbtn">記録</button></div>
-  <div class="ver">Ver.11.1</div>
+  <div class="ver">Ver.11.2</div>
 </div>
 
 <div class="layer" id="intro" hidden>
@@ -1611,8 +1611,8 @@ $('start').onclick=openStages;
 $('stg1').onclick=()=>{S.click();$('recs').hidden=true;const d=getSave();if(d&&d.wave){$('continfo').textContent='WAVE '+(d.wave.n)+'/'+LASTW+' ・ プレイ時間 '+fmt(d.t)+' ・ ¥'+Math.round(d.money);show('cont')}else{show('intro');G.state='intro'}};
 $('cnew').onclick=()=>{S.click();clearSave();show('intro');G.state='intro'};
 $('cgo').onclick=()=>{S.click();const d=getSave();$('snd').classList.remove('hint');$('saver').hidden=true;$('gallery').hidden=true;try{loadGame(d);G.rv=d.rv||0}catch(e){clearSave();init()}shownMoney=G.money;paused=false;mus.mood='calm';mus.step=0;show(null);toast('つづきから再開!',2.2)};
-$('go').onclick=showPlan;$('retry').onclick=begin;$('again').onclick=begin;$('restart').onclick=begin;
-$('totitle').onclick=toTitle;$('otitle').onclick=toTitle;$('ctitle').onclick=toTitle;
+$('go').onclick=showPlan;$('retry').onclick=()=>adMaybe(begin);$('again').onclick=()=>adMaybe(begin);$('restart').onclick=begin;
+$('totitle').onclick=toTitle;$('otitle').onclick=()=>adMaybe(toTitle);$('ctitle').onclick=()=>adMaybe(toTitle);
 $('pause').onclick=()=>{S.click();setPause(true)};$('resume').onclick=()=>{S.click();setPause(false)};
 init();G.state='title';show('title');try{if(sessionStorage.getItem('wara-snd')=='1'){muted=false;$('snd').classList.add('on');$('snd').classList.remove('hint');if(window.__AC&&window.__AC.state!='closed'){audioInit();if(AC.resume)AC.resume();mus.next=0}else{const on=()=>{removeEventListener('pointerdown',on,true);audioInit();if(AC&&AC.resume)AC.resume();mus.next=0};addEventListener('pointerdown',on,true)}}}catch(e){}
 requestAnimationFrame(t=>{last=t;loop(t)});
@@ -1743,7 +1743,13 @@ const REW3=[['reward_ft_horn.png','角笛を吹くマリナ女王'],['reward_ft_
  ['reward_ftm_walkf.gif','アンコールの女王 行進GIF'],['reward_ftm_walk.gif','アンコールの女王 横歩きGIF'],['reward_ftm_stomp.gif','アンコールの女王 ドスンGIF'],['reward_ftm_roar.gif','アンコールの女王 吠えるGIF'],['reward_ftm_fire.gif','アンコールの女王 火をふくGIF'],['reward_ftm_horn.gif','アンコールの女王 角笛GIF']];
 {const _ml=musList;musList=function(){_ml();const l=$('mlist'),d=document.createElement('div');d.className='mlh';d.textContent='F1RST TAKE';l.appendChild(d);musRows(l,TRACKSF,ftRwOk(),false,'F1RST TAKEをクリアすると聴ける')}}
 $('rrank').onclick=()=>{S.click();let ov=$('rankov');if(!ov){ov=document.createElement('div');ov.id='rankov';$('stage').appendChild(ov)}ov.innerHTML='<iframe src="rank.html?in=1" title="最速記録ランキング"></iframe>';ov.hidden=false};
+let _adNext=null;
+function adDuck(on){if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}}
+function adMaybe(next){if(Math.random()>=1/3){next();return}let n=0;try{n=+localStorage.getItem('wara-kusakari-bison-adn')||0;localStorage.setItem('wara-kusakari-bison-adn',String(n+1))}catch(e){}
+ const k=['pote','bodi','renda'][n%3];S.click();let ov=$('adov');if(!ov){ov=document.createElement('div');ov.id='adov';$('stage').appendChild(ov)}
+ ov.innerHTML='<iframe src="ad/index.html?embed=1&k='+k+'&snd='+(muted?0:1)+'" title="広告" allow="autoplay"></iframe>';ov.hidden=false;_adNext=next;adDuck(1)}
 window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!='object')return;const ov=$('rankov');
+ if(d.ad=='close'){const a=$('adov');if(a){a.hidden=true;a.innerHTML=''}adDuck(0);const f=_adNext;_adNext=null;if(f)f();return}
  if(d.rank=='close'&&ov){ov.hidden=true;ov.innerHTML='';if(window._rkDuck){window._rkDuck=0;if(AC&&musBus){const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(.8,t+.4)}}}
  if(d.rank=='video'&&AC&&musBus){const on=!!d.on;window._rkDuck=on?1:0;const t=AC.currentTime;musBus.gain.cancelScheduledValues(t);musBus.gain.setValueAtTime(musBus.gain.value,t);musBus.gain.linearRampToValueAtTime(on?0:.8,t+.4)}});const FT_OPEN=0;let ftOff=0;try{fetch(location.href.split('#')[0],{method:'HEAD',cache:'no-store'}).then(r=>{const d=Date.parse(r.headers.get('date')||'');if(!isNaN(d))ftOff=d-Date.now()}).catch(()=>{})}catch(e){}
 {const bt=$('stgft'),em=bt.querySelector('em'),bd=bt.querySelector('.ftonce'),cd=document.createElement('span');cd.className='ftcd';cd.hidden=true;em.after(cd);let org=null,was=false;
